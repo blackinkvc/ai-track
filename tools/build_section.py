@@ -36,6 +36,7 @@ import chrome as C  # noqa: E402  工具条 / 皮肤 / 资源指纹，三处生�
 import chartblocks as CB  # noqa: E402  板块里的图（前沿台阶 / 性价比 / 走势）
 import siteblocks as SB  # noqa: E402  算力中心的三张图（增长 / 客户 / 单体）
 import sites as ST  # noqa: E402  算力中心的读数层：MW → EFLOPS 折算只此一处
+import companyblocks as COB  # noqa: E402  公司页的两张图（分层营收 / 自研芯片）
 
 
 # ───────────────────────── 基础解析 ─────────────────────────
@@ -407,11 +408,19 @@ def bar_sum_board(sec, counts, n_reports):
     # 图（地图 / 散点 / 走势）同理——「4 张榜」里混着两张图，读者会去数。
     n_files = sum(1 for b in sec.boards if b.get("from_files"))
     n_chart = sum(1 for c in counts if c == "图")
-    n_boards = len(counts) - n_files - n_chart
+    n_tbl = sum(1 for c in counts if c == "表")
+    n_dsr = sum(1 for c in counts if isinstance(c, str) and c.startswith("档:"))
+    n_dsr_n = sum(int(c[2:]) for c in counts
+                  if isinstance(c, str) and c.startswith("档:") and c[2:].isdigit())
+    n_boards = len(counts) - n_files - n_chart - n_tbl - n_dsr
     if n_boards:
         parts.append("<b>%d</b> 张榜" % n_boards)
     if n_chart:
         parts.append("<b>%d</b> 张图" % n_chart)
+    if n_tbl:
+        parts.append("<b>%d</b> 张介绍表" % n_tbl)
+    if n_dsr_n:
+        parts.append("<b>%d</b> 份档案" % n_dsr_n)
     if n_files:
         parts.append("<b>%d</b> 组档案" % n_files)
     if n_reports:
@@ -1151,6 +1160,153 @@ def block_cmp(sec, entry, idx, total, num):
        "\n".join(cards), R.inline(d.get("foot", "")), src_html)
 
 
+def block_table(sec, entry, idx, total, num):
+    """介绍表：只回答「这是什么、谁做的、干什么用」，不放数字。
+
+    数字全在榜上——这里再抄一遍，两处迟早对不上，还对不出是谁抄错了。
+    用表格而不是卡片：这类条目多、字段齐，卡片排下来是一堵墙，
+    表格才能让眼睛按列横着扫。
+    """
+    _, rows = sec.board(entry)
+    for k, v in (entry.get("where") or {}).items():
+        rows = [r for r in rows if (r.get(k) or "").strip() == v]
+    if not rows:
+        return """  <section class="blk" id="board-%d">
+    <div class="blk-head"><span class="blk-num">%s</span><h2>%s</h2>
+      <span class="blk-note">待补充</span></div>
+    <p class="blk-empty">缺 <code>content/%s/%s</code>，或 where 条件筛空了。</p>
+  </section>
+""" % (idx + 1, num, escape(entry.get("title", "介绍")), sec.dir.name, entry.get("file", "介绍.csv"))
+
+    columns = entry.get("columns") or [
+        {"key": "名称", "label": "名称", "cls": "itbl-n"},
+        {"key": "说明", "label": "说明"},
+    ]
+
+    def cell(col, r):
+        v = escape(r.get(col["key"], ""))
+        if not v:
+            return '<td class="itbl-x">—</td>'
+        cls = col.get("cls", "")
+        if col.get("link"):
+            href = (r.get(col["link"]) or "").strip()
+            if href:
+                v = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                     % (escape(href), v))
+            else:
+                v = '<span class="itbl-plain">%s</span>' % v
+        if col.get("tag"):
+            # 来源标签：调用量（平台记账）与星标（仓库收藏）是两种性质，
+            # 用颜色分开，读者扫一眼就知道这行是从哪张榜来的
+            kind = " is-call" if "调用" in (r.get(col["key"]) or "") else " is-star"
+            return '<td class="%s"><span class="itbl-tag%s">%s</span></td>' % (cls, kind, v)
+        return '<td class="%s">%s</td>' % (cls, v)
+
+    head = "".join("<th%s>%s</th>" % (
+        ' class="%s"' % c.get("cls", "") if c.get("cls") else "", escape(c["label"]))
+        for c in columns)
+    body = "\n".join("<tr>%s</tr>" % "".join(cell(c, r) for c in columns) for r in rows)
+
+    foot = ""
+    if entry.get("foot"):
+        foot = '<p class="itbl-foot">%s</p>' % R.inline(entry["foot"])
+
+    return """  <section class="blk" id="board-%d">
+    <div class="blk-head">
+      <span class="blk-num">%s</span>
+      <h2>%s</h2>
+      <span class="blk-note is-long">%s</span>
+    </div>
+    <div class="tbl-scroll">
+      <table class="itbl">
+        <thead><tr>%s</tr></thead>
+        <tbody>
+%s
+        </tbody>
+      </table>
+    </div>
+    %s
+  </section>
+""" % (idx + 1, num, escape(entry.get("title", "介绍")),
+       R.inline(entry.get("note", "")), head, body, foot)
+
+
+def block_dossier(sec, entry, idx, total, num):
+    """档案：一款 Agent 一张卡，写清它凭什么存在、又卡在哪。
+
+    和榜分工——榜回答「谁排前面」，档案回答「我该选谁」。
+    所以每份都留一栏「边界」：只讲优点的档案，读者没法做减法。
+    """
+    path = sec.dir / entry.get("file", "档案.json")
+    if not path.exists():
+        return """  <section class="blk" id="board-%d">
+    <div class="blk-head"><span class="blk-num">%s</span><h2>%s</h2>
+      <span class="blk-note">待补充</span></div>
+    <p class="blk-empty">缺 <code>content/%s/%s</code>。</p>
+  </section>
+""" % (idx + 1, num, escape(entry.get("title", "档案")), sec.dir.name, entry.get("file", "档案.json"))
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return ""
+
+    cards = []
+    for i, it in enumerate(d.get("items") or []):
+        name = escape(it.get("name", ""))
+        if it.get("url"):
+            name = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                    % (escape(it["url"]), name))
+        meta = [x for x in (it.get("vendor"), it.get("form")) if x]
+        if it.get("mau"):
+            meta.append("月活 %s" % it["mau"])
+        caps = "".join("<li>%s</li>" % R.inline(c) for c in (it.get("caps") or []))
+        kv = "".join('<div class="dsr-kv-i"><dt>%s</dt><dd>%s</dd></div>' % (k, R.inline(it.get(f, "")))
+                     for k, f in (("怎么扩", "ext"), ("上下文", "ctx"), ("适合谁", "fit"))
+                     if it.get(f))
+        edge = ""
+        if it.get("edge"):
+            edge = '<p class="dsr-edge"><b>边界</b>%s</p>' % R.inline(it["edge"])
+        cards.append("""      <article class="dsr">
+        <header class="dsr-hd">
+          <span class="dsr-i">%02d</span>
+          <div class="dsr-hd-main">
+            <h3 class="dsr-t">%s</h3>
+            <p class="dsr-m">%s</p>
+          </div>
+        </header>
+        <p class="dsr-what">%s</p>
+        %s
+        <dl class="dsr-kv">%s</dl>
+        %s
+      </article>""" % (i + 1, name, escape(" · ".join(meta)),
+                        R.inline(it.get("what", "")),
+                        '<ul class="dsr-caps">%s</ul>' % caps if caps else "",
+                        kv, edge))
+
+    stamp = ""
+    bits = []
+    if d.get("updated"):
+        bits.append("档案写于 %s" % d["updated"])
+    if d.get("source"):
+        bits.append(d["source"])
+    if bits:
+        stamp = '<p class="blk-stamp">%s</p>' % escape("；".join(bits))
+
+    return """  <section class="blk" id="board-%d">
+    <div class="blk-head">
+      <span class="blk-num">%s</span>
+      <h2>%s</h2>
+      <span class="blk-note is-long">%s</span>
+    </div>
+    <div class="dsr-grid">
+%s
+    </div>
+    %s
+  </section>
+""" % (idx + 1, num, escape(entry.get("title", "档案")),
+       R.inline(entry.get("note", "")), "\n".join(cards), stamp)
+
+
 def block_map(sec, entry, idx, total, num):
     """地理分布图：一块一个算力区，位置按相对方位摆，不画行政边界。
 
@@ -1369,6 +1525,9 @@ def block_board(sec, entry, rows, stat, idx, total, series=None, num=None):
     k_link = f.get("link")          # 可选：这一列的地址让标题变成链接
     k_cust = f.get("cust")          # 可选：客户列（算力中心的四张榜用）
     use_ef = bool(f.get("value2"))  # 可选：容量下面补一行折算算力
+    k_period = f.get("period")      # 可选：主值后面的小字（报告期）
+    raw_val = bool(f.get("value_raw"))  # 可选：主值原样输出，不过 human_num
+    k_bits = f.get("bits") or []    # 可选：主值下面一行小字（算力 / 芯片路线 / 卡数）
     if isinstance(k_meta, str):
         k_meta = [k_meta]
 
@@ -1385,6 +1544,7 @@ def block_board(sec, entry, rows, stat, idx, total, series=None, num=None):
         note2_txt = (r.get(k_note2) or "").strip() if k_note2 else ""
         when = (r.get(k_when) or "").strip()
         val = (r.get(k_val) or "").strip() if k_val else ""
+        period = (r.get(k_period) or "").strip() if k_period else ""
         link = (r.get(k_link) or "").strip() if k_link else ""
         cust = (r.get(k_cust) or "").strip() if k_cust else ""
         # 标题照旧做链接，另在右上角加一个「详情」：18 张卡里哪些有详情页，
@@ -1405,10 +1565,18 @@ def block_board(sec, entry, rows, stat, idx, total, series=None, num=None):
             n_none += 1
 
         if val:
+            # 收入这类值带自己的单位（「327 亿欧元」），不能再走 human_num——
+            # 那会把数字重新格式化一遍，单位就丢了
+            small = (period or unit_static)
             right = '<span class="bd-val">%s%s</span>' % (
-                human_num(val), '<small>%s</small>' % escape(unit_static) if unit_static else "")
+                escape(val) if raw_val else human_num(val),
+                '<small>%s</small>' % escape(small) if small else "")
         elif when:
             right = '<span class="bd-when">%s</span>' % escape(when)
+        elif k_bits:
+            # 带 bits 的榜（公司站位表）里，「没有收入」本身是个事实，
+            # 空着会被读成漏填，所以给一个破折号。
+            right = '<span class="bd-val is-none">—</span>'
         else:
             right = ""
 
@@ -1424,6 +1592,22 @@ def block_board(sec, entry, rows, stat, idx, total, series=None, num=None):
                 sub = '<span class="bd-val-s is-none">容量未公布，未折算</span>'
         if sub:
             right = right + sub
+
+        # 第三行小字：算力 / 芯片路线 / 卡数。空的和「不披露」都不写——
+        # 27 行里出现 26 次「不披露」不是信息，是噪声；缺口在块头的摘要里说。
+        if k_bits:
+            parts = []
+            for bk in k_bits:
+                b = (r.get(bk) or "").strip()
+                if not b or b in ("不披露", "不适用", "—", "-"):
+                    continue
+                if bk.endswith("MW"):
+                    b = ST.gw(ST._f(b))
+                parts.append(escape(b))
+            if parts:
+                right += '<span class="bd-val-s">%s</span>' % " · ".join(parts)
+            # 值和值下面的小字要竖排：.bd-top 是 flex 行，两块直接塞进去会并排
+            right = '<span class="bd-right">%s</span>' % right
 
         date_attr = ""
         if mode == "date" and re.match(r"^\d{4}-\d{2}", when):
@@ -2058,6 +2242,22 @@ def build_section(sec, out_dir, prefix=""):
     chip_sets = []
     for i, entry in enumerate(sec.boards):
         num = "02" if len(sec.boards) == 1 else "02.%d" % (i + 1)
+        if entry.get("kind") == "table":
+            # 介绍表 / 档案不是榜：不进「N 条记录」，也不算进「N 张榜」——
+            # 它们回答的是「是什么」，跟排名不是一回事。
+            blocks.append(block_table(sec, entry, i, len(sec.boards), num))
+            counts.append("表")
+            continue
+        if entry.get("kind") == "dossier":
+            blocks.append(block_dossier(sec, entry, i, len(sec.boards), num))
+            # 摘要是「15 份档案」而不是「1 份」——块数读者不关心，份数才关心
+            try:
+                n = len(json.loads((sec.dir / entry.get("file", "档案.json"))
+                                   .read_text(encoding="utf-8"))["items"])
+            except Exception:
+                n = 0
+            counts.append("档:%d" % n)
+            continue
         if entry.get("kind") == "scores":
             blocks.append(block_scores(sec, entry, i, len(sec.boards), num))
             counts.append("分")
@@ -2100,6 +2300,14 @@ def build_section(sec, out_dir, prefix=""):
             # 折算口径统一在 sites.py 里，表与图共用一份。
             fn = {"growth": SB.block_growth, "customers": SB.block_customers,
                   "scale": SB.block_scale}[entry["kind"]]
+            blocks.append(fn(sec, entry, i, len(sec.boards), num))
+            counts.append("图")
+            continue
+        if entry.get("kind") in ("layers", "silicon"):
+            # 公司页的两张图，实现在 companyblocks.py：一张读天梯榜的结构化列，
+            # 一张读硬件板块的算力中心表（按站点代际归芯片来源）。
+            fn = {"layers": COB.block_layers,
+                  "silicon": COB.block_silicon}[entry["kind"]]
             blocks.append(fn(sec, entry, i, len(sec.boards), num))
             counts.append("图")
             continue
