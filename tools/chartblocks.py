@@ -106,6 +106,20 @@ def _head(entry, idx, num_, fallback):
                R.inline(entry.get("note", ""))))
 
 
+def _empty(entry, idx, num_, why):
+    """数据没凑够时的占位块：标题留着，写清缺什么，不留一个空壳。
+
+    以前这块在每个文件里各写一遍，漏写一个就是 AttributeError——
+    图的数据缺口应该让页面少一块图，不该让整页构建失败。
+    """
+    return ('  <section class="blk" id="board-%d">\n'
+            '    <div class="blk-head"><span class="blk-num">%s</span><h2>%s</h2>'
+            '<span class="blk-note">待补充</span></div>\n'
+            '    <p class="blk-empty">%s</p>\n'
+            '  </section>\n' % (idx + 1, num_, esc(entry.get("title", "")),
+                              esc(why)))
+
+
 # ───────────────────── 一、前沿台阶（分数 × 发布日） ─────────────────────
 def _ledger_points(sec, entry):
     """台账里同时有发布日期和 AA 综合分的条目。

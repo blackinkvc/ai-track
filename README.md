@@ -219,6 +219,11 @@ content/                       板块内容源：一个文件夹一个板块
   硬件/ 模板/ 应用/ 本地部署/    已切换：2026-11 快照，各带 2–6 篇报告
   实例/ 研究/ 价格/             只放说明，数据仍在各自流水线里
 tools/build_section.py         从 content/ 生成板块页（三板块结构）
+tools/chartblocks.py           板块里的图：前沿台阶 / 性价比散点 / 90 天走势
+tools/siteblocks.py            算力中心三张图：增长 / 客户 / 单体规模
+tools/sites.py                 算力中心读数层：MW → EFLOPS 折算只此一处
+tools/companyblocks.py         公司页两张图：四层营收 / 自研 ASIC 与外购 GPU
+tools/company.py               天梯榜的结构化列 + 客户 × 芯片来源归类
 tools/fetch_agent_stats.py     抓 Agent 榜单（每天由 Actions 跑）
 tools/fetch_model_ledger.py    重建模型台账（事实列取自 OpenRouter 目录）
 lab/                           实例 01 生图实验

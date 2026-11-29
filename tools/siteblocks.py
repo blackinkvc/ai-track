@@ -10,8 +10,8 @@
 """
 
 import sites as S
-from chartblocks import (Axis, _axistext, _grid, _head, _lb, _place_labels,
-                         _xlabels, _ylabels, esc, num, wan)
+from chartblocks import (Axis, _axistext, _empty, _grid, _head, _lb,
+                         _place_labels, _xlabels, _ylabels, esc, num, wan)
 from chartblocks import GREEN, ORANGE, PURPLE, RED, T1, T3
 from chartblocks import H, W, X0, X1, Y0, Y1
 import research as R
