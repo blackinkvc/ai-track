@@ -333,6 +333,15 @@
   font-weight:600;color:var(--t1);letter-spacing:-.01em;white-space:nowrap;
 }
 .bd-val small{font-size:11px;font-weight:400;color:var(--t2);margin-left:3px}
+/* 右侧一竖列：主值在上、算力与路线在下。.bd-top 是 flex 行，
+   不套这一层，两块会并排挤成一行 */
+.bd-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  flex:none;margin-left:auto;
+}
+.bd-right .bd-val{margin-left:0}
+.bd-right .bd-val small{margin-left:5px}
+.bd-val.is-none{color:var(--t3);font-weight:400}
 /* ---------- 榜单控制条：国内 / 国外 / 全部 + 时间跨度 ---------- */.bd-ctrl{
   display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
   margin:-2px 0 12px;
@@ -1208,3 +1217,129 @@ html:not(.has-js) .rk-ctrl{display:none}
   margin:6px 0 0;font-size:11px;line-height:1.65;color:var(--t2);
 }
 .bd-cust .bd-lab{margin-right:6px}
+
+/* ---------- 公司页：分层营收 / 自研芯片 ---------- */
+/* 点线图：左边是名字与环节，中间一个点表示收入，一条细线只把点连到轴根 */
+.co-svg{max-width:900px}
+.co-band{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.co-band-s{font-size:9.5px;fill:var(--t3)}
+.co-band-n{font-family:var(--mono);font-size:9.5px;fill:var(--t3)}
+.co-n{font-size:11.5px;font-weight:600;fill:var(--t1)}
+/* 没有可核验收入的那几行：名字和破折号一起压暗，不抢有点的那几行 */
+.co-n.is-none{fill:var(--t3);font-weight:500}
+.co-v.is-none{fill:var(--t3);opacity:.7}
+.co-s{font-family:var(--mono);font-size:9px;fill:var(--t3)}
+.co-v{
+  font-family:var(--mono);font-size:10.5px;fill:var(--t1);
+  font-variant-numeric:tabular-nums;
+}
+.co-stem{stroke-width:1;opacity:.18}
+/* 自研占比一列：全外购的写「—」，有自研的才是个数，所以颜色跟着变 */
+.co-p{
+  font-family:var(--mono);font-size:10px;fill:var(--t2);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ── 介绍表：把「名字」翻成「它是干什么的」 ───────────────────
+   榜给数字，表给意思。表里刻意不放星标 / 调用量 —— 同一份数字
+   在两处维护，迟早对不上，而且没人说得清是哪边抄错了。 */
+.tbl-scroll{
+  border:1px solid var(--line);border-radius:10px;background:var(--card);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.itbl{
+  width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.65;
+  min-width:660px;          /* 再窄就把说明压成一条竖线，宁可让容器横滚 */
+}
+.itbl th{
+  text-align:left;font-weight:600;font-size:11px;color:var(--t3);
+  letter-spacing:.05em;padding:9px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.itbl td{
+  padding:10px 12px;border-bottom:1px solid var(--line-2);
+  vertical-align:top;color:var(--t2);
+}
+.itbl tbody tr:last-child td{border-bottom:0}
+.itbl tbody tr:hover td{background:var(--panel)}
+.itbl-n{white-space:nowrap;font-weight:600}
+.itbl-n a{color:var(--t1);text-decoration:none;border-bottom:1px solid var(--line)}
+.itbl-n a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+.itbl-plain{color:var(--t1)}
+.itbl-o,.itbl-f{
+  white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--t3);
+}
+.itbl-d{min-width:300px;overflow-wrap:anywhere}
+.itbl-b{white-space:nowrap}
+.itbl-tag{
+  display:inline-block;padding:1.5px 7px;border-radius:4px;font-size:10.5px;
+  font-weight:600;letter-spacing:.02em;background:var(--pill);color:var(--t2);
+}
+/* 两张 MCP 榜性质不同：平台记账的调用量 vs 仓库收藏数，颜色先分开 */
+.itbl-tag.is-call{background:var(--orange-bg);color:var(--on-orange)}
+.itbl-tag.is-star{background:var(--purple-bg);color:var(--on-purple)}
+.itbl-x{color:var(--t3);text-align:center}
+.itbl-foot{
+  margin:9px 2px 0;font-size:11px;line-height:1.7;color:var(--t3);
+}
+
+/* ── 档案：一款 Agent 一张卡，最后一行写它卡在哪 ────────────
+   和榜的分工：榜回答「谁在前面」，档案回答「我该选谁」。
+   只写优点的档案没法用来做减法，所以每份都留「边界」。 */
+.dsr-grid{
+  display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr));
+}
+.dsr{
+  display:flex;flex-direction:column;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:15px 16px 14px;
+}
+.dsr-hd{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px}
+.dsr-i{
+  flex:none;padding-top:3px;font-family:var(--mono);font-size:10.5px;
+  color:var(--t3);font-variant-numeric:tabular-nums;
+}
+.dsr-hd-main{min-width:0}
+.dsr-t{margin:0;font-size:14.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.dsr-t a{color:var(--t1);text-decoration:none}
+.dsr-t a:hover{color:var(--orange)}
+.dsr-m{
+  margin:3px 0 0;font-family:var(--mono);font-size:10.5px;
+  color:var(--t3);line-height:1.6;
+}
+.dsr-what{
+  margin:0 0 10px;font-size:13px;line-height:1.75;color:var(--t1);
+  overflow-wrap:anywhere;
+}
+.dsr-caps{list-style:none;margin:0 0 11px;padding:0;display:flex;flex-direction:column;gap:4px}
+.dsr-caps li{
+  position:relative;padding-left:13px;font-size:12.3px;line-height:1.65;color:var(--t2);
+}
+.dsr-caps li::before{
+  content:"";position:absolute;left:2px;top:.68em;width:4px;height:4px;
+  border-radius:1px;background:var(--line-2);
+}
+.dsr-kv{
+  margin:auto 0 0;padding:10px 0 0;border-top:1px dashed var(--line);
+  display:flex;flex-direction:column;gap:5px;
+}
+.dsr-kv-i{display:grid;grid-template-columns:50px minmax(0,1fr);gap:9px;font-size:12px;line-height:1.65}
+.dsr-kv dt{color:var(--t3);font-size:11px;letter-spacing:.03em}
+.dsr-kv dd{margin:0;color:var(--t2);overflow-wrap:anywhere}
+.dsr-edge{
+  margin:10px 0 0;padding:8px 10px;background:var(--panel);
+  border-radius:7px;font-size:12px;line-height:1.7;color:var(--t2);
+}
+.dsr-edge b{
+  margin-right:6px;font-size:10.5px;font-weight:600;
+  color:var(--orange);letter-spacing:.05em;
+}
+
+@media (max-width:720px){
+  .itbl{min-width:540px;font-size:12px}
+  .itbl td,.itbl th{padding:9px 10px}
+  .itbl-d{min-width:220px}
+  .dsr{padding:13px 14px}
+  .dsr-what{font-size:12.5px}
+}

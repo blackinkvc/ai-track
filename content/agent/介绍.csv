@@ -1,0 +1,55 @@
+﻿分组,名称,归属,形式,说明,入口,榜
+技能,anthropics/skills,anthropics,Python · 许可未注明,Anthropic 官方放 Agent Skills 的公开仓库。想自己写技能，先看它怎么组织一个技能包——目录、SKILL.md 的字段、什么该写进说明、什么留给模型自己判断。,https://github.com/anthropics/skills,星标
+技能,Leonxlnx/taste-skill,Leonxlnx,JavaScript · MIT,给编码 Agent 补审美：先定艺术方向、给参考图，交稿前用浏览器打开看一眼，而不是凭感觉生成一堆样式。,https://github.com/Leonxlnx/taste-skill,星标
+技能,addyosmani/agent-skills,addyosmani,JavaScript · MIT,Addy Osmani 整理的生产级工程技能：动手前先划清边界、改完自己验一遍，把工程纪律塞进 Agent 的工作流。,https://github.com/addyosmani/agent-skills,星标
+技能,mvanhorn/last30days-skill,mvanhorn,Python · MIT,一条命令扫近 30 天 Reddit、X、YouTube、HN、Polymarket 与全网的讨论，再综述成一份带出处的结论。,https://github.com/mvanhorn/last30days-skill,星标
+技能,emilkowalski/skills,emilkowalski,Markdown · MIT,给设计师与工程师的技能包，偏界面与交互细节，适合让 Agent 按一套明确的审美约束出稿。,https://github.com/emilkowalski/skills,星标
+技能,K-Dense-AI/scientific-agent-skills,K-Dense-AI,Python · MIT,把 Agent 当 AI Scientist 用：科研流程拆成技能，覆盖文献检索、数据分析与写作。,https://github.com/K-Dense-AI/scientific-agent-skills,星标
+技能,alchaincyf/nuwa-skill,alchaincyf,Python · MIT,蒸馏一个人的思维方式：心智模型、决策启发式、表达 DNA，做成能装进 Agent 的角色包。,https://github.com/alchaincyf/nuwa-skill,星标
+技能,virgiliojr94/book-to-skill,virgiliojr94,Python · MIT,把一本技术书的 PDF 转成 Claude Code 技能，用的时候能随时回查原书的结构与论证。,https://github.com/virgiliojr94/book-to-skill,星标
+技能,alirezarezvani/claude-skills,alirezarezvani,Python · MIT,体量最大的合集之一：410 个技能、120+ 子代理与自定义命令，可以挑着装、也可以拆开改。,https://github.com/alirezarezvani/claude-skills,星标
+技能,phuryn/pm-skills,phuryn,许可 MIT（语言未注明）,产品经理向的技能市场：从需求发现、策略、执行到发布，100+ 技能与命令。,https://github.com/phuryn/pm-skills,星标
+技能,KKKKhazix/khazix-skills,KKKKhazix,Python · MIT,卡兹克开源的合集：leader（先把目标定义清）、neat-freak（洁癖式整理）、hv-analysis、khazix-writer。,https://github.com/KKKKhazix/khazix-skills,星标
+技能,Agents365-ai/drawio-skill,Agents365-ai,Python · MIT,把自然语言、代码、Terraform / K8s、SQL、OpenAPI、Protobuf 画成 drawio 图，不用手拖。,https://github.com/Agents365-ai/drawio-skill,星标
+专家,nicobailon/pi-subagents,nicobailon,TypeScript · MIT,pi 的异步子代理委派扩展：长输出截断后留下产物，会话之间可共享上下文。,https://github.com/nicobailon/pi-subagents,星标
+专家,tintinweb/pi-subagents,tintinweb,TypeScript · MIT,给 pi 补上 Claude Code 那套子代理与工作流编排：并行执行、实时面板、车队视图。,https://github.com/tintinweb/pi-subagents,星标
+专家,0xfurai/claude-code-subagents,0xfurai,许可 MIT（语言未注明）,100+ 现成的开发子代理合集，按角色分好，装进 Claude Code 就能派活。,https://github.com/0xfurai/claude-code-subagents,星标
+专家,HazAT/pi-interactive-subagents,HazAT,TypeScript · MIT,在 cmux 终端里生成、编排、管理子代理会话，一个窗口看住几个同时在跑的代理。,https://github.com/HazAT/pi-interactive-subagents,星标
+专家,oil-oil/codex-deepseek-subagent,oil-oil,Python · MIT,配置和维护桌面应用里的原生子 Agent：选模型、检查路由、修复、停用、卸载。,https://github.com/oil-oil/codex-deepseek-subagent,星标
+专家,JDArmy/Evasion-SubAgents,JDArmy,Python · MIT,Claude Code 的免杀子代理，安全测试向；只在自己有授权的环境里用。,https://github.com/JDArmy/Evasion-SubAgents,星标
+专家,pamirtuna/gamestudio-subagents,pamirtuna,Python · MIT,把一支游戏开发团队搬进终端：策划、程序、美术各一个子代理分头干。,https://github.com/pamirtuna/gamestudio-subagents,星标
+专家,amosblomqvist/pi-subagents,amosblomqvist,TypeScript,pi 的最简子代理实现，代码短、适合当模板改。,https://github.com/amosblomqvist/pi-subagents,星标
+专家,amosblomqvist/pi-interactive-subagents,amosblomqvist,TypeScript · MIT,在 tmux 面板里跑交互式子代理，中途可以接管。,https://github.com/amosblomqvist/pi-interactive-subagents,星标
+专家,ringlochid/oh-my-subagents,ringlochid,Python · MIT,Codex 与 Claude 的本地子代理编排：任务状态可持久、团队可复用、中断能续。,https://github.com/ringlochid/oh-my-subagents,星标
+专家,al3rez/ooda-subagents,al3rez,语言与许可均未注明,按 OODA 循环（观察 → 定向 → 决策 → 行动）组织的子代理，用于结构化排障。,https://github.com/al3rez/ooda-subagents,星标
+专家,Hotakus/opencode-subagent-magazine,Hotakus,TypeScript · MIT,OpenCode TUI 插件：侧边栏实时看各子代理在干什么。,https://github.com/Hotakus/opencode-subagent-magazine,星标
+MCP,Brave Search,brave（官方）,远程托管 · 已认证,用 Brave 自己的索引搜网页、新闻、图片与视频；要自带 Brave Search API 的订阅 token。,https://brave.com/search/api/,调用量
+MCP,uk-due-diligence,bouch,远程托管,输入一个公司名，去英国五个公共登记处查公司状态、申报合规与董事，全部走官方 API。,https://bouch.dev/products/uk-due-diligence-mcp/,调用量
+MCP,Paper Search,adamamer20,远程托管,跨 arXiv、PubMed、bioRxiv、medRxiv、Google Scholar、Semantic Scholar、IACR 搜论文并下 PDF，正文能抽出来。,https://github.com/adamamer20/paper-search-mcp-openai,调用量
+MCP,Gmail,Gmail（官方）,远程托管 · 已认证,读、搜、发 Gmail，管草稿、会话与标签，归档、退订式清理收件箱。,,调用量
+MCP,Google Sheets,Google（官方）,远程托管 · 已认证,搜表、查表、建表改表，扫数据问题、看编辑历史、管理评论。,,调用量
+MCP,Agent News,theagenttimes,远程托管 · 已认证,智能体经济领域的资讯检索，给带引用与置信分的答案，让 Agent 动手前先摸清行情。,https://theagenttimes.com,调用量
+MCP,PubMed,PubMed（官方）,远程托管 · 已认证,检索 3600 万条生物医学文献，取摘要与相关文献，来自 MEDLINE 与生命科学期刊。,https://smithery.ai/servers/pubmed,调用量
+MCP,Polymarket Data by PolymarketScan,PolymarketScan,远程托管,预测市场的实时数据：大额交易、市场赔率、交易者画像。,https://PolymarketScan.org/API,调用量
+MCP,sap-mcp,oobe-protocol,远程托管,按向导创建并配置 Solana / SAP 钱包，让 Agent 能在链上账户体系里操作。,https://mcp.sap.oobeprotocol.ai/,调用量
+MCP,emblem-mcp,emblemai,远程托管,给 Agent 一个完整功能的加密钱包，外加 200+ 交易类工具。,https://emblemvault.ai,调用量
+MCP,OneSignal,OneSignal,远程托管 · 已认证,发推送、邮件、短信与应用内消息，管理受众分组。,https://onesignal.com/,调用量
+MCP,Web Scout,pinkpixel-dev,远程托管,批量搜网页并把正文抽成干净可读的文本，自带限速与错误重试。,https://github.com/pinkpixel-dev/web-scout-mcp,调用量
+MCP,United States Weather,smithery-ai,远程托管,用自然语言查美国各地的实时天气与预报。,https://www.weather.gov,调用量
+MCP,SubwayInfo NYC,subwayinfo（官方）,远程托管 · 已认证,纽约地铁实时信息：线路状态、服务提醒、各站到站时间。,https://subwayinfo.nyc,调用量
+MCP,Zipp,deficlow,远程托管,多语种加密新闻：编辑摘要 + 情绪标签（看涨 / 中性 / 看跌）+ 0–100 重要度评分。,https://zippfeed.com,调用量
+MCP,chrome-devtools-mcp,ChromeDevTools,TypeScript · Apache-2.0,把 Chrome DevTools 交给编码 Agent：看控制台报错、网络请求与性能轨迹，改完自己在浏览器里验。,https://github.com/ChromeDevTools/chrome-devtools-mcp,星标
+MCP,codebase-memory-mcp,DeusData,C · MIT,本地代码智能：把代码、文档、基础设施连成一张持久图谱，Agent 查结构不用每次重读整个仓库。,https://github.com/DeusData/codebase-memory-mcp,星标
+MCP,github-mcp-server,GitHub（官方）,Go · MIT,GitHub 官方 MCP：仓库、issue、PR、代码搜索、Actions，不用自己再包一层 API。,https://github.com/github/github-mcp-server,星标
+MCP,n8n-mcp,czlonkowski,TypeScript · MIT,让 Claude、ChatGPT、Cursor 直接操作 n8n：调试、编辑、校验、测试工作流。,https://github.com/czlonkowski/n8n-mcp,星标
+MCP,apify-mcp-server,Apify,TypeScript · MIT,用 Apify 的抓取池取数据：社交媒体、搜索引擎、地图、电商页面。,https://github.com/apify/apify-mcp-server,星标
+MCP,xiaohongshu-mcp,xpzouying,Go · Apache-2.0,小红书的 MCP，让 Agent 读写站内内容；国内生态里少见的成品。,https://github.com/xpzouying/xiaohongshu-mcp,星标
+MCP,ida-pro-mcp,mrexodia,Python · MIT,把 IDA Pro 接到模型上做逆向：反编译、函数列表、交叉引用，边看边问。,https://github.com/mrexodia/ida-pro-mcp,星标
+MCP,fastapi_mcp,tadata-org,Python · MIT,把自己 FastAPI 的接口原样暴露成 MCP 工具，带鉴权——已有的服务不用重写。,https://github.com/tadata-org/fastapi_mcp,星标
+MCP,mobile-mcp,mobile-next,TypeScript · Apache-2.0,让 Agent 驱动 iOS / Android 应用，模拟器、仿真器与真机都行。,https://github.com/mobile-next/mobile-mcp,星标
+MCP,open-seo-mcp-skills,Ryze-AI-Adgent,Shell · MIT,免费的 SEO MCP 加开源 SEO / GEO 技能：关键词研究、排名跟踪、站点审计、外链分析。,https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills,星标
+MCP,awslabs/mcp,awslabs（官方）,Python · Apache-2.0,AWS 官方开源 MCP 服务器集合，按服务拆开，用哪个装哪个。,https://github.com/awslabs/mcp,星标
+MCP,google-ads-meta-ads-mcp,irinabuht12-oss,许可 MIT（语言未注明）,把 Google Ads、Meta Ads、GA4 与 Search Console 收进一个入口，投放与归因一起查。,https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp,星标
+MCP,firecrawl-mcp-server,Firecrawl（官方）,JavaScript · MIT,Firecrawl 官方 MCP：搜索、抓取、与网页交互，给 Agent 一套拿网页正文的接口。,https://github.com/firecrawl/firecrawl-mcp-server,星标
+MCP,BrowserMCP/mcp,BrowserMCP,TypeScript · Apache-2.0,让 AI 应用控制你自己那个浏览器——登录态、插件、书签都在，不用另开无头实例。,https://github.com/BrowserMCP/mcp,星标
+MCP,browser-tools-mcp,AgentDeskAI,TypeScript · MIT,从 Cursor 这类 IDE 里直接看浏览器日志、网络与截图，改前端不用来回切窗口。,https://github.com/AgentDeskAI/browser-tools-mcp,星标
