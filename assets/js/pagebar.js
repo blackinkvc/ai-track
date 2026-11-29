@@ -39,7 +39,16 @@
   }
   function syncThemeIcon() {
     var b = D.querySelector('[data-pb="theme"]');
-    if (b) b.setAttribute('title', R.getAttribute('data-theme') === 'dark' ? '切回浅色' : '切到深色');
+    if (!b) return;
+    var dark = R.getAttribute('data-theme') === 'dark';
+    // 英文模式下这颗按钮的 title 由这里接管：i18n.js 只在切换那一刻替换一次，
+    // 之后每次点深浅都会重写 title，写中文就会在英文界面里冒出一句中文。
+    if (R.getAttribute('data-lang') === 'en') {
+      b.setAttribute('title', dark ? 'Switch to light' : 'Switch to dark');
+      b.setAttribute('aria-label', dark ? 'Switch to light' : 'Switch to dark');
+      return;
+    }
+    b.setAttribute('title', dark ? '切回浅色' : '切到深色');
   }
 
   /* ---------- 2. 设置浮层 ---------- */

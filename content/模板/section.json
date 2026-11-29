@@ -6,6 +6,12 @@
  "num": "05",
  "sub": "COPY & ADAPT",
  "chips": ["选型", "成本", "评测", "部署"],
+ "chips_en": [
+  "Selection",
+  "Cost",
+  "Evaluation",
+  "Deployment"
+ ],
  "desc": "模板：六套可以直接复制填空的骨架，从选型到结论沉淀，一套一张表或一段固定格式。",
  "boards": [
   {

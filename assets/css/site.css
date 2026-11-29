@@ -70,11 +70,13 @@ strong,b{font-weight:600}
 .brand b{font-weight:600;letter-spacing:.02em}
 .brand .sep{color:var(--t3);font-weight:400}
 .brand span.sub{color:var(--t3);font-size:12px}
-.mainnav{display:flex;align-items:center;gap:2px;min-width:0}
+.mainnav{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
 .mainnav a{
   font-size:12.5px;color:var(--t2);padding:5px 10px;border-radius:6px;
   white-space:nowrap;transition:background .15s,color .15s;
 }
+.mainnav::-webkit-scrollbar{display:none}
 .mainnav a:hover{background:var(--hover);color:var(--t1)}
 .mainnav a.is-active{background:var(--pill);color:var(--t1);font-weight:600}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}

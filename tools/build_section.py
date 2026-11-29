@@ -348,23 +348,23 @@ def footer_html(prefix=""):
     return """<footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <h5>定位</h5>
-      <p>AI 发展监控台：把基模、Agent、公司、硬件、模板、应用、原理与历史、本地部署拆成可核对的台账。人工维护，不自动抓取。</p>
-      <p class="fine">带 <b>*</b> 的条目为待核实细节；空值与「—」表示未采集，不用推测值填充。</p>
+      <h5 data-en="What this is">定位</h5>
+      <p data-en="AI development monitor: foundation models, agents, companies, hardware, templates, adoption, principles and local deployment, kept as ledgers you can audit line by line. Human-maintained, no auto-scraping.">AI 发展监控台：把基模、Agent、公司、硬件、模板、应用、原理与历史、本地部署拆成可核对的台账。人工维护，不自动抓取。</p>
+      <p class="fine" data-en="Entries marked with &lt;b&gt;*&lt;/b&gt; are details still being verified; blanks and dashes mean not collected — never filled with guesses.">带 <b>*</b> 的条目为待核实细节；空值与「—」表示未采集，不用推测值填充。</p>
     </div>
     <div>
-      <h5>数据口径</h5>
-      <p class="fine">知识基线：2026-11 公开资料<br>2026 条目：只收能核到月份的<br>时间统一 YYYY-MM<br>评测分数：无出处不收录</p>
-      <p class="fine">页面不含本机路径、账号与未公开数据。</p>
+      <h5 data-en="Data notes">数据口径</h5>
+      <p class="fine" data-en="Knowledge baseline: public sources, November 2026.&lt;br&gt;2026 entries: only months that can be verified.&lt;br&gt;Dates in YYYY-MM.&lt;br&gt;Scores without a source are not listed.">知识基线：2026-11 公开资料<br>2026 条目：只收能核到月份的<br>时间统一 YYYY-MM<br>评测分数：无出处不收录</p>
+      <p class="fine" data-en="Pages contain no local paths, credentials, or unpublished data.">页面不含本机路径、账号与未公开数据。</p>
     </div>
     <div>
-      <h5>站点地图</h5>
+      <h5 data-en="Site map">站点地图</h5>
       <div class="footer-links">
-        <a href="%(p)smodels.html">基模</a><a href="%(p)sagents.html">Agent</a>
-        <a href="%(p)scompanies.html">公司</a><a href="%(p)shardware.html">硬件</a>
-        <a href="%(p)stemplates.html">模板</a><a href="%(p)sapps.html">AI+行业</a>
-        <a href="%(p)sprinciples.html">原理 · 历史</a><a href="%(p)slocal.html">本地部署</a>
-        <a href="%(p)scases.html">实例索引</a><a href="%(p)slab/index.html">实例 01 · 生图</a>
+        <a href="%(p)smodels.html" data-en="Models">基模</a><a href="%(p)sagents.html" data-en="Agents">Agent</a>
+        <a href="%(p)scompanies.html" data-en="Companies">公司</a><a href="%(p)shardware.html" data-en="Hardware">硬件</a>
+        <a href="%(p)stemplates.html" data-en="Templates">模板</a><a href="%(p)sapps.html" data-en="AI adoption">AI+行业</a>
+        <a href="%(p)sprinciples.html" data-en="Principles &amp; history">原理 · 历史</a><a href="%(p)slocal.html" data-en="Local deployment">本地部署</a>
+        <a href="%(p)scases.html" data-en="Case index">实例索引</a><a href="%(p)slab/index.html" data-en="Case 01 · Image generation">实例 01 · 生图</a>
       </div>
     </div>
   </div>
@@ -373,11 +373,12 @@ def footer_html(prefix=""):
 
 def topbar_html(active, prefix=""):
     nav = R.nav_html(active, prefix=prefix or "")
-    right = '<a class="btn is-primary" href="%sprinciples.html#e1">时间线</a>' % prefix
+    right = ('<a class="btn is-primary" href="%sprinciples.html#e1" data-en="Timeline">时间线</a>'
+             % prefix)
     return """<header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="%sindex.html">
-      <b>AI.TRACK</b><span class="sep">/</span><span class="sub">AI 发展监控台</span>
+      <b>AI.TRACK</b><span class="sep">/</span><span class="sub" data-en="AI development monitor">AI 发展监控台</span>
     </a>
     <nav class="mainnav">
       %s
@@ -401,7 +402,18 @@ def bar_sum_board(sec, counts, n_reports):
     数字取自同一轮生成，不另算，避免和榜上的行数对不上。
     """
     parts = []
-    rows = sum(c for c in counts if isinstance(c, int))
+    # 时间线上的每一条都是实打实的记录，和榜的行数一起进「条记录」；
+    # 但它不是榜——「N 张榜」里不能把一条时间线数进去。
+    n_tl = sum(1 for c in counts if c == "轴")
+    n_tl_rows = 0
+    for b in sec.boards:
+        if b.get("kind") == "timeline":
+            try:
+                n_tl_rows += len(list(csv.DictReader(
+                    read(sec.dir / b["file"]).splitlines())))
+            except Exception:
+                pass
+    rows = sum(c for c in counts if isinstance(c, int)) + n_tl_rows
     if rows:
         parts.append("<b>%d</b> 条记录" % rows)
     # 档案板块也占一个 counts 位，但它不是榜，摘要里要分开说；
@@ -412,7 +424,7 @@ def bar_sum_board(sec, counts, n_reports):
     n_dsr = sum(1 for c in counts if isinstance(c, str) and c.startswith("档:"))
     n_dsr_n = sum(int(c[2:]) for c in counts
                   if isinstance(c, str) and c.startswith("档:") and c[2:].isdigit())
-    n_boards = len(counts) - n_files - n_chart - n_tbl - n_dsr
+    n_boards = len(counts) - n_files - n_chart - n_tbl - n_tl - n_dsr
     if n_boards:
         parts.append("<b>%d</b> 张榜" % n_boards)
     if n_chart:
@@ -431,7 +443,8 @@ def bar_sum_board(sec, counts, n_reports):
     return " · ".join(parts)
 
 
-def doc_head(title, desc, active, prefix="", bar_title=None, bar_sum=""):
+def doc_head(title, desc, active, prefix="", bar_title=None, bar_sum="",
+             bar_title_en=""):
     p = prefix
     return """<!DOCTYPE html>
 <!-- 生成物：由 tools/build_section.py 从 content/ 生成，手改会被覆盖 -->
@@ -448,6 +461,7 @@ def doc_head(title, desc, active, prefix="", bar_title=None, bar_sum=""):
 <script src="%s%s" defer></script>
 <script src="%s%s" defer></script>
 <script src="%s%s" defer></script>
+<script src="%s%s" defer></script>
 %s
 </head>
 <body>
@@ -455,9 +469,9 @@ def doc_head(title, desc, active, prefix="", bar_title=None, bar_sum=""):
        p, asset("css/site.css"), p, asset("css/section.css"),
        C.head_assets(p),
        p, asset("js/board.js"), p, asset("js/ranks.js"), p, asset("js/reports.js"),
-       p, asset("js/toc.js"),
+       p, asset("js/toc.js"), p, asset("js/timeline.js"),
        C.foot_assets(p)) + topbar_html(active, p) + "\n\n" + C.pbar_html(
-           bar_title or active, bar_sum) + "\n"
+           bar_title or active, bar_sum, bar_title_en) + "\n"
 
 
 # ───────────────────────── 三个板块 ─────────────────────────
@@ -477,23 +491,24 @@ def toc_html(sec, reports, prefix=""):
     cards_label = ((cfg.get("cards") or {}).get("short") or "概念")
     seq = [0]
 
-    def group(label, jump, subs):
+    def group(label, jump, subs, en=""):
+        attr = ' data-en="%s"' % escape(en) if en else ""
         if not subs:
-            return '<li><a href="%s">%s</a></li>' % (jump, escape(label))
+            return '<li><a href="%s"%s>%s</a></li>' % (jump, attr, escape(label))
         seq[0] += 1
         sid = "toc-s%d" % seq[0]
         return (
             '<li class="toc-g">'
             '<button class="toc-t" type="button" aria-expanded="false" '
-            'aria-controls="%s" aria-label="展开「%s」，共 %d 项">'
+            'aria-controls="%s" aria-label="展开「%s」，共 %d 项"%s>'
             '<span class="toc-lab">%s<i>%d</i></span>'
             '<svg class="toc-caret" viewBox="0 0 10 10" aria-hidden="true">'
             '<path d="M3.5 2 7 5l-3.5 3"/></svg>'
             '</button>'
             '<ul class="toc-sub" id="%s">%s</ul></li>'
-        ) % (sid, escape(label), len(subs), escape(label), len(subs), sid, "".join(subs))
+        ) % (sid, escape(label), len(subs), attr, escape(label), len(subs), sid, "".join(subs))
 
-    items = ['<li><a href="#intro">简介与口径</a></li>']
+    items = ['<li><a href="#intro" data-en="Overview">简介与口径</a></li>']
 
     if boards:
         subs = []
@@ -502,12 +517,28 @@ def toc_html(sec, reports, prefix=""):
             subs.append('<li><a href="%s">%s</a></li>'
                         % (href, escape(b.get("short") or b.get("title", "天梯榜"))))
         jump = "#board" if len(boards) == 1 else "#board-1"
-        # 有档案板块时，这一组的标签不能只写「榜」——里面一半是档案
+        # 有档案板块时，这一组的标签不能只写「榜」——里面一半是档案；
+        # 有时间线同理，时间线不是榜
         has_files = any(b.get("from_files") for b in boards)
+        has_tl = any(b.get("kind") == "timeline" for b in boards)
+        n_tbl = sum(1 for b in boards if b.get("kind") == "table")
+        if has_files:
+            label, label_en = "榜与档案", "Boards &amp; dossiers"
+        elif has_tl:
+            label, label_en = "时间线与榜", "Timeline &amp; boards"
+        elif n_tbl and n_tbl < len(boards):
+            # 榜与表混在一组里（应用页就是这样）：写「榜」会把两张表也说成榜，
+            # 写「表」又委屈了另外几张真榜，所以两个都写出来
+            label, label_en = "榜与表", "Boards &amp; tables"
+        elif n_tbl:
+            label, label_en = "台账", "Ledgers"
+        else:
+            label, label_en = "榜", "Rankings"
         # 只有一张榜时它本身就是一级条目，不必再开一层
-        items.append(group(("榜与档案" if has_files else "榜") if len(boards) > 1
+        items.append(group(label if len(boards) > 1
                            else (boards[0].get("short") or boards[0].get("title", "天梯榜")),
-                           jump, subs if len(boards) > 1 else []))
+                           jump, subs if len(boards) > 1 else [],
+                           label_en if len(boards) > 1 else ""))
 
     if has_cards:
         ccfg = cfg.get("cards") or {}
@@ -519,19 +550,19 @@ def toc_html(sec, reports, prefix=""):
             if n:
                 csubs.append('<li><a href="#cx-g%d">%s<i>%d</i></a></li>'
                              % (gi, escape(g.get("name", "")), n))
-        items.append(group(cards_label, "#cards", csubs))
+        items.append(group(cards_label, "#cards", csubs, "Concepts"))
 
     if reports:
         subs = []
         for r in reports:
             href = "%s%s/%s.html" % (prefix, sec.slug, slug_quote(r["slug"]))
             subs.append('<li><a href="%s">%s</a></li>' % (href, escape(r["title"])))
-        items.append(group(rtitle, "#reports", subs))
+        items.append(group(rtitle, "#reports", subs, "Reports"))
     else:
-        items.append('<li><a href="#reports">%s</a></li>' % escape(rtitle))
+        items.append('<li><a href="#reports" data-en="Reports">%s</a></li>' % escape(rtitle))
 
     return """      <nav class="toc" aria-label="页内目录">
-        <div class="toc-head"><span>目录 / TOC</span><button class="toc-all" type="button">展开全部</button></div>
+        <div class="toc-head"><span>目录 / TOC</span><button class="toc-all" type="button" data-en="Expand all">展开全部</button></div>
         <ul class="toc-list">
           %s
         </ul>
@@ -541,11 +572,14 @@ def toc_html(sec, reports, prefix=""):
 def block_intro(sec, data, prefix="", reports=None):
     meta = data["meta"]
     cfg = sec.cfg
-    chips = meta.get("chips") or ", ".join(cfg.get("chips", []))
+    chips = [c.strip() for c in (meta.get("chips") or ", ".join(cfg.get("chips", []))).split(",")
+             if c.strip()]
+    chips_en = cfg.get("chips_en") or []
     chips_html = "".join(
-        '<span class="chip %s">%s</span>' % (cls, escape(c.strip()))
-        for c, cls in zip([c.strip() for c in chips.split(",") if c.strip()],
-                           (cfg.get("chip_class") or ["purple", "green", "orange"]) * 4)
+        '<span class="chip %s"%s>%s</span>'
+        % (cls, (' data-en="%s"' % escape(chips_en[i])) if i < len(chips_en) else "", escape(c))
+        for i, (c, cls) in enumerate(zip(chips, (cfg.get("chip_class")
+                                                 or ["purple", "green", "orange"]) * 4))
     )
     spec = parse_pairs(meta.get("spec")) or [tuple(x) for x in cfg.get("spec", [])]
     spec_html = "".join(
@@ -580,7 +614,7 @@ def block_intro(sec, data, prefix="", reports=None):
         extra_html += ('<div class="intro-extra"><h3>%s</h3>%s</div>'
                        % (escape(title), R.md_to_html(body)))
 
-    return """  <p class="crumb"><a href="%sindex.html">首页</a><span class="sep">/</span><span>%s</span><span class="sep">/</span><span>%s</span></p>
+    return """  <p class="crumb"><a href="%sindex.html" data-en="Home">首页</a><span class="sep">/</span><span>%s</span><span class="sep">/</span><span data-en="%s">%s</span></p>
 
   <section class="page-head" id="intro">
     <div class="ph-grid">
@@ -588,7 +622,7 @@ def block_intro(sec, data, prefix="", reports=None):
         <div class="card-top" style="margin-bottom:14px;justify-content:flex-start;gap:10px">
           %s
         </div>
-        <h1 class="ph-title">%s</h1>
+        <h1 class="ph-title" data-en="%s">%s</h1>
         <p class="ph-sub">%s</p>
         %s
         %s
@@ -605,9 +639,9 @@ def block_intro(sec, data, prefix="", reports=None):
     </div>
     %s
   </section>
-""" % (prefix, cfg.get("num", ""), escape(sec.name),
+""" % (prefix, cfg.get("num", ""), escape(cfg.get("en") or sec.name), escape(sec.name),
        chips_html,
-       escape(meta.get("title") or sec.name),
+       escape(cfg.get("en") or sec.name), escape(meta.get("title") or sec.name),
        escape(meta.get("sub") or cfg.get("sub", "")),
        lede_html, verdict_html, spec_html,
        toc_html(sec, reports or [], prefix), extra_html)
@@ -1507,6 +1541,109 @@ def block_map(sec, entry, idx, total, num):
        chips, escape(d.get("asof", "")), "".join(items))
 
 
+def block_timeline(sec, entry, idx, total, num):
+    """统一时间线：把散在各篇报告里的年份事件汇到一条轴上。
+
+    两层叠在一条轴上——**主线**是叙事节点（来自四段时间线报告），
+    **机制**是某项技术被引入的时间（来自机制索引表）。后者的月份粒度更细，
+    在四段叙事里从来没有位置，这正是「统一」的意义：同一个 2017 年，
+    6 月自注意力进论文，全年 Transformer 成为底座。
+
+    只标到年份的条目，排在该年已知月份之后——月份不详就不编一个出来。
+    """
+    rows = list(csv.DictReader(read(sec.dir / entry["file"]).splitlines()))
+    stages = {str(s.get("n")): s for s in (entry.get("stages") or [])}
+    n_main = sum(1 for r in rows if r.get("层") == "主线")
+    n_mech = sum(1 for r in rows if r.get("层") == "机制")
+    n_flag = sum(1 for r in rows if r.get("标记"))
+
+    years = []
+    for r in rows:
+        if not years or years[-1] != r.get("年"):
+            years.append(r.get("年"))
+    if not years:
+        return ""
+
+    scale = "".join('<a href="#y%s">%s</a>' % (escape(y), escape(y)) for y in years)
+
+    seg = ['<button type="button" class="on" data-v="all">全部 %d</button>' % len(rows)]
+    for k in ("1", "2", "3", "4"):
+        st = stages.get(k)
+        if not st:
+            continue
+        seg.append('<button type="button" data-v="%s">%s %s</button>'
+                   % (k, escape(st.get("roman", "")), escape(st.get("name", ""))))
+
+    body, cur_stage, cur_year, open_year = [], None, None, False
+    for r in rows:
+        if r.get("阶段") != cur_stage:
+            if open_year:
+                body.append("</div></div>")
+                open_year = False
+            cur_stage = r.get("阶段")
+            st = stages.get(cur_stage, {})
+            body.append(
+                '<div class="tl-era" data-stage="%s">'
+                '<span class="tl-era-n">%s</span>'
+                '<b>%s</b><span class="tl-era-s">%s</span></div>'
+                % (escape(cur_stage), escape(st.get("roman", "")),
+                   escape(st.get("name", "")), escape(st.get("span", ""))))
+            cur_year = None
+        if r.get("年") != cur_year:
+            if open_year:
+                body.append("</div></div>")
+            cur_year = r.get("年")
+            body.append('<div class="tl-yg" id="y%s">'
+                        '<a class="tl-yl" href="#y%s">%s</a><div class="tl-ys">'
+                        % (escape(cur_year), escape(cur_year), escape(cur_year)))
+            open_year = True
+        link = (r.get("链接") or "").strip()
+        head = escape(r.get("事件", ""))
+        if link:
+            head = '<a href="%s">%s</a>' % (slug_quote(link), head)
+        tag = ('<span class="tl-tag">%s</span>' % escape(r.get("标记"))
+               if r.get("标记") else "")
+        # 月份只在知道的时候才写；只标到年份的条目留空，不拿「—」占位
+        mon = (r.get("月") or "").strip()
+        m_html = ('<span class="tl-m">%s</span>' % escape(mon)) if mon else ""
+        body.append(
+            '<div class="tl-row" data-stage="%s" data-layer="%s" data-flag="%d">'
+            '<span class="tl-dot"></span>'
+            '<div class="tl-c"><h4>%s%s%s</h4><p>%s</p></div></div>'
+            % (escape(r.get("阶段", "")),
+               "main" if r.get("层") == "主线" else "mech",
+               1 if r.get("标记") else 0,
+               m_html, head, tag, escape(r.get("说明", ""))))
+    if open_year:
+        body.append("</div></div>")
+
+    note = entry.get("note", "")
+    return """  <section class="blk blk-tl" id="board-%d">
+    <div class="blk-head">
+      <span class="blk-num">%s</span>
+      <h2>%s</h2>
+      <span class="blk-note%s">%s</span>
+    </div>
+    <div class="tl-bar">
+      <div class="tl-seg" data-role="stage">%s</div>
+      <div class="tl-seg" data-role="layer">
+        <button type="button" class="on" data-v="all">两层</button>
+        <button type="button" data-v="main">主线 %d</button>
+        <button type="button" data-v="mech">机制 %d</button>
+      </div>
+      <button type="button" class="tl-flag" data-role="flag" aria-pressed="false">只看范式改变 %d</button>
+      <span class="tl-count" data-role="count">%d 条</span>
+    </div>
+    <nav class="tl-scale" aria-label="按年份跳转">%s</nav>
+    <div class="tl-wrap">%s</div>
+    <p class="tl-foot">%s 条里，主线来自四段时间线报告，机制来自机制索引表；同一技术会同时出现在两层——
+      2017 年既是自注意力的引入（6 月），也是 Transformer 成为底座的年份。</p>
+  </section>
+""" % (idx + 1, num, escape(entry.get("title", "时间线")),
+       " is-long" if len(note) > 50 else "", R.inline(note),
+       "".join(seg), n_main, n_mech, n_flag, len(rows), scale, "".join(body), len(rows))
+
+
 def block_board(sec, entry, rows, stat, idx, total, series=None, num=None):
     bcfg = entry
     title = bcfg.get("title", "天梯榜")
@@ -1864,8 +2001,8 @@ def block_reports(sec, reports, num):
         return """  <section class="blk" id="reports">
     <div class="blk-head">
       <span class="blk-num">%s</span>
-      <h2>%s</h2>
-      <span class="blk-note">待补充</span>
+      <h2 data-en="Reports">%s</h2>
+      <span class="blk-note" data-en="To be added">待补充</span>
     </div>
     <p class="blk-empty">还没有报告。往 <code>content/%s/报告/</code> 扔一个
       <code>.md</code>，frontmatter 写 title / date / summary / tags，就跑一次。</p>
@@ -1879,7 +2016,8 @@ def block_reports(sec, reports, num):
             cnt[t] = cnt.get(t, 0) + 1
     tags = sorted([t for t, c in cnt.items() if c >= 2], key=lambda t: (-cnt[t], t))
 
-    chips = ['<button class="rpt-chip on" data-tag="">全部 <i>%d</i></button>' % len(reports)]
+    chips = ['<button class="rpt-chip on" data-tag="" data-en="All <i>%d</i>">全部 <i>%d</i></button>'
+             % (len(reports), len(reports))]
     for t in tags:
         chips.append('<button class="rpt-chip" data-tag="%s">%s <i>%d</i></button>'
                      % (escape(t), escape(t), cnt[t]))
@@ -1947,13 +2085,13 @@ def subnav_html(sec, prefix="", report_page=False):
     has_cards = bool((cfg.get("cards") or {}).get("items")) or bool(cfg.get("featured"))
 
     def anchors(joiner="\n    "):
-        out = ['<a href="#intro">简介</a>']
+        out = ['<a href="#intro" data-en="Overview">简介</a>']
         for i, b in enumerate(boards):
             href = "#board" if len(boards) == 1 else "#board-%d" % (i + 1)
             out.append('<a href="%s">%s</a>' % (href, escape(b.get("short") or b.get("title", "天梯榜"))))
         if has_cards:
             out.append('<a href="#cards">%s</a>' % escape((cfg.get("cards") or {}).get("short", "概念")))
-        out.append('<a href="#reports">%s</a>'
+        out.append('<a href="#reports" data-en="Reports">%s</a>'
                    % escape((cfg.get("reports") or {}).get("title", "报告")))
         return joiner.join(out)
 
@@ -1963,19 +2101,20 @@ def subnav_html(sec, prefix="", report_page=False):
         return """<div class="subnav">
   <div class="subnav-in">
     <span class="sn-label">%s</span>
-    <a href="%s%s">← 回「%s」</a>
+    <a href="%s%s" data-en="← Back to &quot;%s&quot;">← 回「%s」</a>
     %s
   </div>
 </div>
-""" % (escape(cfg.get("en", "")), prefix + sec.page, "", escape(sec.name), links)
+""" % (escape(cfg.get("en", "")), prefix + sec.page, "", escape(cfg.get("en") or sec.name),
+       escape(sec.name), links)
 
     return """<div class="subnav">
   <div class="subnav-in">
     <span class="sn-label">%s</span>
     %s
     <span class="sn-sep"></span>
-    <a href="%sprinciples.html">原理 · 历史</a>
-    <a href="%slocal.html">怎么本地跑</a>
+    <a href="%sprinciples.html" data-en="Principles &amp; history">原理 · 历史</a>
+    <a href="%slocal.html" data-en="Run it locally">怎么本地跑</a>
   </div>
 </div>
 """ % (escape(cfg.get("en", "")), anchors(), prefix, prefix)
@@ -2040,7 +2179,7 @@ def file_page(sec, it, index, snap=""):
                escape(o["title"]), escape(trim_words(o["summary"], 46)))
             for o in rel[:6])
         rel_html = """  <section class="fl-block fl-rel-block">
-    <h2 class="fl-h">相关档案</h2>
+    <h2 class="fl-h" data-en="Related dossiers">相关档案</h2>
     <div class="fl-rel-grid">%s</div>
   </section>
 """ % cards
@@ -2050,11 +2189,11 @@ def file_page(sec, it, index, snap=""):
     metas = " · ".join(escape(x) for x in ([gname] + it["meta"]))
     return "".join([
         doc_head("%s · %s · %s" % (it["title"], gname, sec.name), it["summary"] or it["title"],
-                 sec.name, prefix, bar_title=sec.name,
+                 sec.name, prefix, bar_title=sec.name, bar_title_en=sec.cfg.get("en", ""),
                  bar_sum="%s · <b>%s</b>" % (escape(gname), escape(it["title"]))),
         subnav_html(sec, prefix, report_page=True),
         '<main class="wrap post-wrap">\n',
-        '  <p class="crumb"><a href="../../index.html">首页</a><span class="sep">/</span>'
+        '  <p class="crumb"><a href="../../index.html" data-en="Home">首页</a><span class="sep">/</span>'
         '<a href="../../%s">%s</a><span class="sep">/</span>'
         '<a href="../../%s%s">%s</a><span class="sep">/</span><span>%s</span></p>\n'
         % (sec.page, escape(sec.name), sec.page, anchor, escape(gname), escape(it["title"])),
@@ -2067,10 +2206,11 @@ def file_page(sec, it, index, snap=""):
         '  </article>\n',
         rel_html,
         '  <nav class="pager"><a href="../../%s%s"><span class="pg-l">← BACK</span>'
-        '<span class="pg-t">%s · 全部档案</span></a>'
+        '<span class="pg-t" data-en="%s · all dossiers">%s · 全部档案</span></a>'
         '<a class="next" href="../../%s#intro"><span class="pg-l">NEXT →</span>'
-        '<span class="pg-t">%s · 简介</span></a></nav>\n'
-        % (sec.page, anchor, escape(sec.name), sec.page, escape(sec.name)),
+        '<span class="pg-t" data-en="%s · overview">%s · 简介</span></a></nav>\n'
+        % (sec.page, anchor, escape(sec.cfg.get("en") or sec.name), escape(sec.name),
+           sec.page, escape(sec.cfg.get("en") or sec.name), escape(sec.name)),
         '</main>\n\n',
         footer_html(prefix),
         "\n</body>\n</html>\n",
@@ -2192,7 +2332,7 @@ def chip_page(sec, it, entry, rows, asof, by_name, prefix=""):
     return "".join([
         doc_head("%s · %s · %s" % (it["name"], entry.get("title", ""), sec.name),
                  trim_words(it.get("lead", ""), 90), sec.name, prefix,
-                 bar_title=sec.name,
+                 bar_title=sec.name, bar_title_en=sec.cfg.get("en", ""),
                  bar_sum="%s · <b>%s</b>" % (escape(entry.get("title", "")), escape(it["name"]))),
         subnav_html(sec, prefix, report_page=True),
         '<main class="wrap post-wrap">\n',
@@ -2242,6 +2382,11 @@ def build_section(sec, out_dir, prefix=""):
     chip_sets = []
     for i, entry in enumerate(sec.boards):
         num = "02" if len(sec.boards) == 1 else "02.%d" % (i + 1)
+        if entry.get("kind") == "timeline":
+            # 时间线不是榜：54 条事件进「条记录」，但只算一条时间线，不抬「M 张榜」
+            blocks.append(block_timeline(sec, entry, i, len(sec.boards), num))
+            counts.append("轴")
+            continue
         if entry.get("kind") == "table":
             # 介绍表 / 档案不是榜：不进「N 条记录」，也不算进「N 张榜」——
             # 它们回答的是「是什么」，跟排名不是一回事。
@@ -2361,7 +2506,7 @@ def build_section(sec, out_dir, prefix=""):
         "\n</body>\n</html>\n",
     ])
     html = doc_head("%s · AI.TRACK" % sec.name, desc, sec.name, prefix,
-                    bar_title=sec.name,
+                    bar_title=sec.name, bar_title_en=sec.cfg.get("en", ""),
                     bar_sum=bar_sum_board(sec, counts, len(reports))) + body
 
     out = out_dir / sec.page
@@ -2384,7 +2529,7 @@ def build_section(sec, out_dir, prefix=""):
         todo = r.get("status") == "todo"
         rbody = "".join([
             doc_head(r["title"] + " · " + sec.name, r["summary"], sec.name, r_prefix,
-                     bar_title=sec.name,
+                     bar_title=sec.name, bar_title_en=sec.cfg.get("en", ""),
                      bar_sum="提纲 · <b>%s</b>" % escape(r["date"]) if todo
                      else "报告 · <b>%s</b>" % escape(r["date"])),
             subnav_html(sec, r_prefix, report_page=True),

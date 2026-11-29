@@ -11,6 +11,12 @@
   "算力中心",
   "供电"
  ],
+ "chips_en": [
+  "Datacenters",
+  "Workstations",
+  "Compute sites",
+  "Power"
+ ],
  "desc": "硬件：加速卡、工作站与全球算力中心的台账——显存、带宽、功耗，以及每个站点的容量、芯片、供电与并网约束。",
  "boards": [
   {

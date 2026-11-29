@@ -58,7 +58,12 @@ if [ "${REFRESH}" = "1" ]; then
   python3 tools/make_snapshot.py
 fi
 
-# 4) 断链自检
+# 4) 重建全站搜索索引。必须放在所有页面重建之后：
+#    索引是从生成好的 HTML 里抽的，先建索引再改页面，搜出来的就是上一版。
+echo "▸ 重建搜索索引"
+python3 tools/build_search.py
+
+# 5) 断链自检
 echo "▸ 自检引用"
 python3 tools/check_links.py
 

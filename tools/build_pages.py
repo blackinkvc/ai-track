@@ -193,13 +193,22 @@ function srcTag(){
     return js
 
 
+NAV_EN = {
+    "首页": "Home", "基模": "Models", "Agent": "Agents", "公司": "Companies",
+    "硬件": "Hardware", "模板": "Templates", "应用": "Adoption", "AI+行业": "Adoption",
+    "原理 · 历史": "Principles", "本地部署": "Local", "实例": "Cases", "研究": "Research",
+    PRICE_LABEL: "Leaderboard",
+}
+
+
 def nav_html(active):
     items = "".join(
-        '<a%s href="%s">%s</a>' % (' class="is-active"' if label == active else "", href, label)
+        '<a%s href="%s"%s>%s</a>' % (' class="is-active"' if label == active else "", href,
+                                     ' data-en="%s"' % NAV_EN[label] if label in NAV_EN else "", label)
         for href, label in SITE_NAV)
     return ('<header class="topbar"><div class="topbar-in">'
             '<a class="brand" href="../index.html"><b>AI.TRACK</b>'
-            '<span class="sep">/</span><span class="sub">AI 天梯榜 &amp; 价格追踪</span></a>'
+            '<span class="sep">/</span><span class="sub" data-en="Leaderboard &amp; pricing">AI 天梯榜 &amp; 价格追踪</span></a>'
             '<nav class="mainnav">%s</nav>'
             '<div class="topbar-right"><span class="meta">快照站</span></div>'
             '</div></header>' % items)
@@ -242,6 +251,8 @@ def page(slug, label, desc, body, theme_js, modal):
 <link rel="stylesheet" href="assets/lc-site.css">
 <link rel="stylesheet" href="../assets/css/skin.css">
 <link rel="stylesheet" href="../assets/css/pagebar.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+<link rel="stylesheet" href="../assets/css/i18n.css">
 </head>
 <body>
 
@@ -250,9 +261,15 @@ def page(slug, label, desc, body, theme_js, modal):
 {nav}
 
 <div class="pbar"><div class="pb-in">
-  <h1 class="pb-t">Token 价格追踪</h1>
+  <h1 class="pb-t" data-en="Token pricing">Token 价格追踪</h1>
   <div class="pb-sum" id="sub" aria-live="polite">{sum}</div>
   <div class="pb-sp"></div>
+  <button class="pb-i" data-pb="search" type="button" title="搜索全站（⌘K）" aria-label="搜索全站"
+    data-en-title="Search the site (⌘K)" data-en-aria="Search the site">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></svg>
+  </button>
+  <button class="pb-i pb-lang" data-pb="lang" type="button" title="Switch to English"
+    aria-label="切换语言" aria-pressed="false">中</button>
   <button class="pb-i" id="btnReport" title="看核验报告" aria-label="看核验报告">
     <svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 13h7M8.5 16.5h5"/></svg>
   </button>
@@ -283,6 +300,8 @@ def page(slug, label, desc, body, theme_js, modal):
 {modal}
 
 <script src="../assets/js/pagebar.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/i18n.js"></script>
 <script src="assets/lc-engine.js"></script>
 </body>
 </html>
