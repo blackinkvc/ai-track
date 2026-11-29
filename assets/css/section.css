@@ -1343,3 +1343,147 @@ html:not(.has-js) .rk-ctrl{display:none}
   .dsr{padding:13px 14px}
   .dsr-what{font-size:12.5px}
 }
+
+/* ============================================================
+   统一时间线（kind: timeline）
+   一条竖轴，年份做粘性标签；两层（主线 / 机制）叠在同一轴上。
+   底色统一用 --bg，因为粘性年份要盖住滚过去的正文。
+   ============================================================ */
+.tl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.tl-seg{
+  display:inline-flex;flex-wrap:wrap;padding:2px;gap:1px;max-width:100%;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+}
+.tl-seg button{
+  font:inherit;font-size:11.5px;line-height:1;color:var(--t2);
+  background:none;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;
+  white-space:nowrap;transition:background .12s,color .12s;
+}
+.tl-seg button:hover{background:var(--hover);color:var(--t1)}
+.tl-seg button.on{
+  background:var(--card);color:var(--t1);font-weight:600;
+  box-shadow:0 1px 2px rgba(20,24,28,.08);
+}
+.tl-flag{
+  font:inherit;font-size:11.5px;color:var(--t2);cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;white-space:nowrap;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tl-flag:hover{border-color:var(--t3);color:var(--t1)}
+.tl-flag[aria-pressed="true"]{
+  background:var(--orange-bg);border-color:var(--orange);
+  color:var(--on-orange);font-weight:600;
+}
+.tl-count{
+  margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--t3);
+  letter-spacing:.04em;
+}
+
+/* 年份刻度：横向可滚，点一下跳过去 */
+.tl-scale{
+  display:flex;gap:1px;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:0 0 7px;margin:0 0 14px;
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+.tl-scale::-webkit-scrollbar{height:3px}
+.tl-scale::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.tl-scale a{
+  flex:0 0 auto;font-family:var(--mono);font-size:10.5px;color:var(--t3);
+  padding:3px 6px;border-radius:4px;text-decoration:none;white-space:nowrap;
+}
+.tl-scale a:hover{background:var(--hover);color:var(--t1)}
+.tl-scale a.on{
+  background:var(--card);color:var(--t1);font-weight:600;
+  box-shadow:0 1px 2px rgba(20,24,28,.08);
+}
+.tl-scale a:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+
+/* 阶段头 */
+.tl-era{
+  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  padding:16px 0 9px;margin-top:4px;border-top:1px solid var(--line);
+}
+.tl-era:first-child{border-top:0;margin-top:0;padding-top:2px}
+.tl-era-n{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--orange)}
+.tl-era b{font-size:13px;font-weight:600;color:var(--t1);letter-spacing:-.01em}
+.tl-era-s{font-family:var(--mono);font-size:10.5px;color:var(--t3)}
+
+/* 一年一组：左年份粘性，右侧行挂在竖轴上 */
+.tl-yg{
+  display:grid;grid-template-columns:54px minmax(0,1fr);
+  gap:0 14px;
+}
+.tl-yl{
+  grid-column:1;align-self:start;
+  position:sticky;top:104px;z-index:2;
+  font-family:var(--mono);font-size:11.5px;color:var(--t2);
+  text-align:right;padding:3px 0;text-decoration:none;
+  background:var(--bg);
+  transition:color .12s;
+}
+.tl-yl:hover{color:var(--orange)}
+.tl-ys{grid-column:2;position:relative;padding:2px 0 4px}
+.tl-ys::before{
+  content:"";position:absolute;left:2.5px;top:0;bottom:0;
+  width:2px;background:#d8dee6;
+}
+.tl-yg:last-child .tl-ys::before{bottom:6px}
+
+.tl-row{
+  display:grid;grid-template-columns:7px minmax(0,1fr);
+  gap:0 14px;padding:0 0 11px;
+}
+.tl-dot{
+  width:7px;height:7px;border-radius:50%;background:#cfd5dd;
+  margin-top:6px;position:relative;z-index:1;
+}
+/* 机制层：空心点，和主线区分，但同一根轴上 */
+.tl-row[data-layer="mech"] .tl-dot{
+  background:var(--bg);box-shadow:inset 0 0 0 1.5px #c3cad3;
+}
+.tl-row[data-flag="1"] .tl-dot{background:var(--orange);box-shadow:0 0 0 3px var(--orange-bg)}
+.tl-row[data-layer="mech"][data-flag="1"] .tl-dot{
+  background:var(--orange);box-shadow:inset 0 0 0 1.5px var(--orange),0 0 0 3px var(--orange-bg);
+}
+
+.tl-c{min-width:0}
+.tl-c h4{
+  margin:0 0 2px;font-size:12.5px;font-weight:600;line-height:1.5;
+  color:var(--t1);
+}
+.tl-c h4 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.tl-c h4 a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+.tl-c h4 a:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:2px}
+.tl-m{
+  font-family:var(--mono);font-size:9.5px;font-weight:400;
+  color:var(--t3);margin-right:6px;letter-spacing:.02em;
+}
+.tl-tag{
+  font-family:var(--mono);font-size:9px;font-weight:400;
+  color:var(--on-orange);background:var(--orange-bg);
+  padding:1px 5px;border-radius:3px;margin-left:6px;
+  vertical-align:1px;white-space:nowrap;
+}
+.tl-c p{margin:0;font-size:11.5px;line-height:1.68;color:var(--t2)}
+/* 机制层整体压一档：它是注解，不是叙事 */
+.tl-row[data-layer="mech"] .tl-c h4{font-weight:500;color:var(--t2)}
+.tl-row[data-layer="mech"] .tl-c p{font-size:11px;color:var(--t3)}
+
+.tl-row[hidden],.tl-yg[hidden],.tl-era[hidden]{display:none}
+
+.tl-foot{
+  margin:14px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:11px;line-height:1.7;color:var(--t3);max-width:70ch;
+}
+
+@media (max-width:760px){
+  .tl-yg{grid-template-columns:42px minmax(0,1fr);gap:0 10px}
+  .tl-yl{font-size:10.5px;top:92px}
+  .tl-c h4{font-size:12px}
+  .tl-c p{font-size:11px}
+  .tl-seg button{padding:6px 7px;font-size:11px}
+  .tl-flag{padding:6px 10px}
+  .tl-count{margin-left:0}
+}

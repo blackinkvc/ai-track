@@ -304,12 +304,32 @@ def md_to_html(text):
 
 
 # ───────────────────────── 页面壳 ─────────────────────────
+# 导航的英文名。英文模式只换界面，所以这张表覆盖 NAV 的每一项就够；
+# 键用中文 label，改文案时两边一起改，漏了也只是回落到中文，不会空标题。
+NAV_EN = {
+    "首页": "Home",
+    "基模": "Models",
+    "Agent": "Agents",
+    "公司": "Companies",
+    "硬件": "Hardware",
+    "模板": "Templates",
+    "AI+行业": "Adoption",
+    "原理 · 历史": "Principles",
+    "本地部署": "Local",
+    "实例": "Cases",
+    "研究": "Research",
+    "AI 天梯榜 &amp; 价格追踪": "Leaderboard",
+}
+
+
 def nav_html(active, prefix="../"):
     parts = []
     for href, label in NAV:
         h = prefix + href
         cls = ' class="is-active"' if label == active else ""
-        parts.append('<a%s href="%s">%s</a>' % (cls, h, label))
+        en = NAV_EN.get(label)
+        attr = ' data-en="%s"' % en if en else ""
+        parts.append('<a%s href="%s"%s>%s</a>' % (cls, h, attr, label))
     return "\n      ".join(parts)
 
 
@@ -335,14 +355,14 @@ def shell(title, desc, body, active="研究", noindex=False, prefix="../",
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="%sindex.html">
-      <b>AI.TRACK</b><span class="sep">/</span><span class="sub">AI 发展监控台</span>
+      <b>AI.TRACK</b><span class="sep">/</span><span class="sub" data-en="AI development monitor">AI 发展监控台</span>
     </a>
     <nav class="mainnav">
       %s
     </nav>
     <div class="topbar-right">
       <span class="meta">%s</span>
-      <a class="btn is-primary" href="%sresearch/status.html">研究看板</a>
+      <a class="btn is-primary" href="%sresearch/status.html" data-en="Research board">研究看板</a>
     </div>
   </div>
 </header>
@@ -354,9 +374,9 @@ def shell(title, desc, body, active="研究", noindex=False, prefix="../",
 </main>
 
 <footer class="rs-foot">
-  <a href="%sresearch/index.html">研究总览</a>
-  <a href="%sresearch/status.html">进度看板</a>
-  <a href="inbox/README.md">怎么投料</a>
+  <a href="%sresearch/index.html" data-en="Research overview">研究总览</a>
+  <a href="%sresearch/status.html" data-en="Progress board">进度看板</a>
+  <a href="inbox/README.md" data-en="How to submit">怎么投料</a>
   <span>生成于 %s</span>
 </footer>
 

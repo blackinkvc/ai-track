@@ -1,0 +1,105 @@
+/* ============================================================
+   search.css —— 全站搜索面板（⌘K）
+   ------------------------------------------------------------
+   配色沿用 pagebar 的 --pb-*：搜索是工具条延伸出来的东西，
+   换皮肤时不该跟着冷灰 / 纸感摇摆。
+   ============================================================ */
+
+.srch{
+  position:fixed;inset:0;z-index:80;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:11vh 14px 24px;
+  font-size:13px;color:var(--pb-t1);
+}
+.srch[hidden]{display:none}
+.srch-mask{
+  position:absolute;inset:0;
+  background:rgba(14,17,24,.42);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  animation:srch-fade .12s ease-out;
+}
+.srch-panel{
+  position:relative;width:660px;max-width:100%;max-height:74vh;
+  display:flex;flex-direction:column;
+  background:var(--pb-panel);border:1px solid var(--pb-pop-line);
+  border-radius:15px;box-shadow:var(--pb-shadow);
+  overflow:hidden;animation:srch-rise .14s cubic-bezier(.2,.7,.3,1);
+}
+@keyframes srch-fade{from{opacity:0}to{opacity:1}}
+@keyframes srch-rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .srch-mask,.srch-panel{animation:none}
+}
+html.srch-open{overflow:hidden}
+
+/* ---------- 输入 ---------- */
+.srch-in{
+  display:flex;align-items:center;gap:9px;flex:0 0 auto;
+  padding:13px 15px;border-bottom:1px solid var(--pb-line);
+}
+.srch-in svg{
+  width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--pb-t3);
+  stroke-width:1.8;stroke-linecap:round;
+}
+.srch-q{
+  flex:1 1 auto;min-width:0;border:0;background:none;outline:none;
+  font:inherit;font-size:15px;line-height:1.4;color:var(--pb-t1);
+  -webkit-appearance:none;appearance:none;
+}
+.srch-q::-webkit-search-cancel-button{display:none}
+.srch-q::placeholder{color:var(--pb-t3)}
+.srch-in kbd{
+  flex:0 0 auto;padding:2px 5px;border-radius:4px;
+  border:1px solid var(--pb-line);background:var(--pb-hover);
+  font-family:inherit;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--pb-t3);
+}
+
+/* ---------- 结果 ---------- */
+.srch-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:6px 7px 8px}
+.srch-hint{margin:9px 9px 4px;font-size:12px;line-height:1.75;color:var(--pb-t3)}
+.srch-hint b{color:var(--pb-t2);font-weight:600}
+.srch-hint code{
+  padding:0 4px;border-radius:3px;background:var(--pb-hover);
+  font-size:11.5px;color:var(--pb-t2);
+}
+.srch-list{list-style:none;margin:0;padding:0}
+.srch-r{
+  display:block;padding:8px 10px 9px;border-radius:9px;
+  text-decoration:none;color:inherit;cursor:pointer;
+}
+.srch-r.on{background:var(--pb-on)}
+.srch-r:focus-visible{outline:2px solid var(--pb-t3);outline-offset:-2px}
+.srch-k{
+  display:inline-block;min-width:2.2em;text-align:center;
+  margin-right:7px;padding:0 4px;border-radius:3px;
+  border:1px solid var(--pb-line);background:var(--pb-panel);
+  font-size:9.5px;line-height:1.7;letter-spacing:.06em;color:var(--pb-t3);
+  vertical-align:1px;
+}
+.srch-r b{font-size:13.5px;font-weight:600;letter-spacing:.005em}
+.srch-s{
+  display:block;margin-top:3px;font-size:11.5px;line-height:1.6;color:var(--pb-t3);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.srch-s mark,.srch-r b mark{
+  background:rgba(240,176,32,.26);color:inherit;
+  border-radius:2px;padding:0 1px;
+}
+:root[data-theme="dark"] .srch-s mark,
+:root[data-theme="dark"] .srch-r b mark{background:rgba(240,176,32,.3);color:#fff}
+
+/* ---------- 底栏 ---------- */
+.srch-foot{
+  flex:0 0 auto;display:flex;justify-content:space-between;gap:10px;
+  padding:7px 15px 8px;border-top:1px solid var(--pb-line);
+  font-size:11px;color:var(--pb-t3);letter-spacing:.01em;
+}
+
+@media (max-width:640px){
+  .srch{padding:7vh 10px 16px}
+  .srch-panel{max-height:80vh;border-radius:13px}
+  .srch-in{padding:11px 12px}
+  .srch-q{font-size:14px}
+  .srch-foot span:first-child{display:none}
+  .srch-foot{justify-content:flex-end}
+}
