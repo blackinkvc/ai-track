@@ -71,6 +71,18 @@
   }
 
   function render(q) {
+    // 索引还没回来：面板一开就敲字会走到这里（慢网下尤其常见），
+    // 以前直接读 docs.length 会抛空引用，结果列表整个不出现。
+    if (!docs) {
+      list.innerHTML = '';
+      hint.hidden = false;
+      hint.innerHTML = failed
+        ? '索引没加载成功。跑一次 <code>python3 tools/build_search.py</code> 再刷新。'
+        : '正在载入索引…';
+      count.textContent = '';
+      hits = []; active = -1;
+      return;
+    }
     var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) {
       list.innerHTML = '';
