@@ -75,14 +75,22 @@ def ef(mw, gen):
 
 
 def load(sec):
-    """读板块下四张算力中心表，返回站点列表（含算力在内的一切派生值）。
+    """读板块下四张算力中心表。"""
+    return load_dir(sec.dir)
+
+
+def load_dir(d):
+    """读某个目录下的四张算力中心表，返回站点列表（含算力在内的一切派生值）。
 
     agg=True 的是「全国组合 / 州域合计」这类组合行：它们是若干单体之和，
     加进任何合计都会重复计数，所以单独标出来，图里排除、表里照常显示。
+
+    单独一个 load_dir 是给公司板块用的：那边要按客户拆芯片来源，
+    数据还是这四张表，只是从另一个板块的目录里读。
     """
     out = []
     for fn, reg in FILES:
-        p = sec.dir / fn
+        p = d / fn
         if not p.exists():
             continue
         with p.open(encoding="utf-8-sig") as fh:
