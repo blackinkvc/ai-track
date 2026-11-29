@@ -430,7 +430,8 @@ def bar_sum_board(sec, counts, n_reports):
     if n_chart:
         parts.append("<b>%d</b> 张图" % n_chart)
     if n_tbl:
-        parts.append("<b>%d</b> 张介绍表" % n_tbl)
+        # 不写「介绍表」：本地部署那张实测表现在也是 table，它不是介绍而是读数
+        parts.append("<b>%d</b> 张表" % n_tbl)
     if n_dsr_n:
         parts.append("<b>%d</b> 份档案" % n_dsr_n)
     if n_files:
