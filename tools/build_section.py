@@ -575,7 +575,12 @@ def block_intro(sec, data, prefix="", reports=None):
     cfg = sec.cfg
     chips = [c.strip() for c in (meta.get("chips") or ", ".join(cfg.get("chips", []))).split(",")
              if c.strip()]
-    chips_en = cfg.get("chips_en") or []
+    # chips 的中文常被「简介.md」改写（section.json 那份只作兜底），
+    # 英文原来只写在 section.json，按位置配对 —— 中文一改顺序，英文就串位。
+    # 所以让简介也能自带 chips_en，就近配对。
+    chips_en = [c.strip() for c in (meta.get("chips_en")
+                                    or ", ".join(cfg.get("chips_en") or [])).split(",")
+                if c.strip()]
     chips_html = "".join(
         '<span class="chip %s"%s>%s</span>'
         % (cls, (' data-en="%s"' % escape(chips_en[i])) if i < len(chips_en) else "", escape(c))
