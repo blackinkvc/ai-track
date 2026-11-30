@@ -16,8 +16,8 @@
  "chips_en": [
   "Engines",
   "VRAM tiers",
-  "Quantization",
   "Measured KV",
+  "Quantization",
   "Hardware",
   "Troubleshooting"
  ],
