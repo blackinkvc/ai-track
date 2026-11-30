@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本地部署 · AI.TRACK</title>
-<meta name="description" content="本地部署：13 套引擎按上手成本排，显存按量化档位算，量化方案与硬件路线各一张对照表，再加一份「跑不起来」的排查清单；五篇报告讲引擎边界、量化损失、速度上限、验收口径与一台统一内存机器的实测。">
+<meta name="description" content="本地部署：13 套引擎按上手成本排，显存按量化档位算，量化方案与硬件路线各一张对照表，再加一份「跑不起来」的排查清单与一张本机实测的 KV 缓存表；六篇报告讲引擎边界、量化损失、速度上限、验收口径、统一内存口径，以及上下文拉长到底谁在付账。">
 <link rel="stylesheet" href="assets/css/site.css?v=a9238787">
 <link rel="stylesheet" href="assets/css/section.css?v=7a23b75d">
 <script src="assets/js/skinboot.js?v=deff9a81"></script>
@@ -43,7 +43,7 @@
       <a href="llmcost/index.html" data-en="Leaderboard">AI 天梯榜 &amp; 价格追踪</a>
     </nav>
     <div class="topbar-right">
-      <span class="meta">2026-11-29</span>
+      <span class="meta">2026-11-30</span>
       <a class="btn is-primary" href="principles.html#e1" data-en="Timeline">时间线</a>
     </div>
   </div>
@@ -51,7 +51,7 @@
 
 <div class="pbar"><div class="pb-in">
   <span class="pb-t" data-en="Local">本地部署</span>
-  <div class="pb-sum"><b>41</b> 条记录 · <b>5</b> 张榜 · <b>5</b> 篇报告 · 快照 2026-11</div>
+  <div class="pb-sum"><b>41</b> 条记录 · <b>5</b> 张榜 · <b>1</b> 张表 · <b>6</b> 篇报告 · 快照 2026-11</div>
   <div class="pb-sp"></div>
   <button class="pb-i" data-pb="search" type="button" title="搜索全站（⌘K）" aria-label="搜索全站" data-en-title="Search the site (⌘K)" data-en-aria="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></svg></button>
   <button class="pb-i pb-lang" data-pb="lang" type="button" title="Switch to English" aria-label="切换语言" aria-pressed="false">中</button>
@@ -65,9 +65,10 @@
     <a href="#intro" data-en="Overview">简介</a>
     <a href="#board-1">引擎</a>
     <a href="#board-2">显存</a>
-    <a href="#board-3">量化</a>
-    <a href="#board-4">硬件</a>
-    <a href="#board-5">排查</a>
+    <a href="#board-3">实测</a>
+    <a href="#board-4">量化</a>
+    <a href="#board-5">硬件</a>
+    <a href="#board-6">排查</a>
     <a href="#reports" data-en="Reports">报告</a>
     <span class="sn-sep"></span>
     <a href="principles.html" data-en="Principles &amp; history">原理 · 历史</a>
@@ -82,7 +83,7 @@
     <div class="ph-grid">
       <div>
         <div class="card-top" style="margin-bottom:14px;justify-content:flex-start;gap:10px">
-          <span class="chip purple" data-en="Engines">推理引擎</span><span class="chip green" data-en="VRAM tiers">显存档位</span><span class="chip orange" data-en="Quantization">量化取舍</span><span class="chip purple" data-en="Hardware">硬件落点</span><span class="chip green" data-en="Troubleshooting">排查清单</span>
+          <span class="chip purple" data-en="Engines">推理引擎</span><span class="chip green" data-en="VRAM tiers">显存档位</span><span class="chip orange" data-en="Quantization">实测 KV</span><span class="chip purple" data-en="Measured KV">量化取舍</span><span class="chip green" data-en="Hardware">硬件落点</span><span class="chip orange" data-en="Troubleshooting">排查清单</span>
         </div>
         <h1 class="ph-title" data-en="Local">本地部署</h1>
         <p class="ph-sub">ON-DEVICE · ENGINE · QUANTIZATION · BANDWIDTH · SNAPSHOT 2026-11</p>
@@ -93,23 +94,23 @@
       <div class="spec-card">
         <div class="spec-head"><span>SNAPSHOT</span><span>MANUAL</span></div>
         <dl class="spec-body" style="margin:0">
-          <div class="spec-row"><dt>引擎</dt><dd>13 套</dd></div><div class="spec-row"><dt>显存档位</dt><dd>8 档</dd></div><div class="spec-row"><dt>量化方案</dt><dd>6 类</dd></div><div class="spec-row"><dt>硬件路线</dt><dd>7 类</dd></div><div class="spec-row"><dt>本地 LLM 基准</dt><dd>未记录</dd></div><div class="spec-row"><dt>价格</dt><dd>2026 年失真</dd></div>
+          <div class="spec-row"><dt>引擎</dt><dd>13 套</dd></div><div class="spec-row"><dt>显存档位</dt><dd>8 档</dd></div><div class="spec-row"><dt>量化方案</dt><dd>6 类</dd></div><div class="spec-row"><dt>硬件路线</dt><dd>7 类</dd></div><div class="spec-row"><dt>KV 实测</dt><dd>4 档 4K→32K</dd></div><div class="spec-row"><dt>价格</dt><dd>2026 年失真</dd></div>
         </dl>
       </div>
       <nav class="toc" aria-label="页内目录">
         <div class="toc-head"><span>目录 / TOC</span><button class="toc-all" type="button" data-en="Expand all">展开全部</button></div>
         <ul class="toc-list">
           <li><a href="#intro" data-en="Overview">简介与口径</a></li>
-          <li class="toc-g"><button class="toc-t" type="button" aria-expanded="false" aria-controls="toc-s1" aria-label="展开「榜」，共 5 项" data-en="Rankings"><span class="toc-lab">榜<i>5</i></span><svg class="toc-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><ul class="toc-sub" id="toc-s1"><li><a href="#board-1">引擎</a></li><li><a href="#board-2">显存</a></li><li><a href="#board-3">量化</a></li><li><a href="#board-4">硬件</a></li><li><a href="#board-5">排查</a></li></ul></li>
-          <li class="toc-g"><button class="toc-t" type="button" aria-expanded="false" aria-controls="toc-s2" aria-label="展开「报告」，共 5 项" data-en="Reports"><span class="toc-lab">报告<i>5</i></span><svg class="toc-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><ul class="toc-sub" id="toc-s2"><li><a href="local/03-%E9%87%8F%E5%8C%96%E5%88%B0%E5%BA%95%E6%8D%9F%E5%A4%B1%E4%BA%86%E4%BB%80%E4%B9%88.html">量化到底损失了什么</a></li><li><a href="local/04-%E9%80%9F%E5%BA%A6%E4%B8%8A%E9%99%90%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84.html">速度上限是算出来的，不是测出来的</a></li><li><a href="local/05-%E6%9C%AC%E5%9C%B0%E8%B7%91%E7%9A%84%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95.html">本地跑的验收清单</a></li><li><a href="local/01-%E5%BC%95%E6%93%8E%E7%9A%84%E8%BE%B9%E7%95%8C.html">引擎的边界：什么时候该换一套</a></li><li><a href="local/02-%E7%BB%9F%E4%B8%80%E5%86%85%E5%AD%98%E7%9A%84%E5%AE%9E%E6%B5%8B%E5%8F%A3%E5%BE%84.html">一台统一内存机器的实测口径</a></li></ul></li>
+          <li class="toc-g"><button class="toc-t" type="button" aria-expanded="false" aria-controls="toc-s1" aria-label="展开「榜与表」，共 6 项" data-en="Boards &amp;amp; tables"><span class="toc-lab">榜与表<i>6</i></span><svg class="toc-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><ul class="toc-sub" id="toc-s1"><li><a href="#board-1">引擎</a></li><li><a href="#board-2">显存</a></li><li><a href="#board-3">实测</a></li><li><a href="#board-4">量化</a></li><li><a href="#board-5">硬件</a></li><li><a href="#board-6">排查</a></li></ul></li>
+          <li class="toc-g"><button class="toc-t" type="button" aria-expanded="false" aria-controls="toc-s2" aria-label="展开「报告」，共 6 项" data-en="Reports"><span class="toc-lab">报告<i>6</i></span><svg class="toc-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><ul class="toc-sub" id="toc-s2"><li><a href="local/06-%E6%98%BE%E5%AD%98%E4%B9%8B%E5%A4%96-KV%20%E7%BC%93%E5%AD%98%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E6%88%90%E6%9C%AC.html">显存之外：KV 缓存与上下文成本</a></li><li><a href="local/03-%E9%87%8F%E5%8C%96%E5%88%B0%E5%BA%95%E6%8D%9F%E5%A4%B1%E4%BA%86%E4%BB%80%E4%B9%88.html">量化到底损失了什么</a></li><li><a href="local/04-%E9%80%9F%E5%BA%A6%E4%B8%8A%E9%99%90%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84.html">速度上限是算出来的，不是测出来的</a></li><li><a href="local/05-%E6%9C%AC%E5%9C%B0%E8%B7%91%E7%9A%84%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95.html">本地跑的验收清单</a></li><li><a href="local/01-%E5%BC%95%E6%93%8E%E7%9A%84%E8%BE%B9%E7%95%8C.html">引擎的边界：什么时候该换一套</a></li><li><a href="local/02-%E7%BB%9F%E4%B8%80%E5%86%85%E5%AD%98%E7%9A%84%E5%AE%9E%E6%B5%8B%E5%8F%A3%E5%BE%84.html">一台统一内存机器的实测口径</a></li></ul></li>
         </ul>
       </nav>
       </aside>
     </div>
-    <div class="intro-extra"><h3>五张表怎么读</h3><ul><li><strong>引擎表按上手成本排。</strong> 不是性能榜：排第一的不比第十三强，只是从零到跑出第一个 token 更快。同一台机器装两套是常态——一套跑文本（llama.cpp / Ollama），一套跑图（ComfyUI），因为两者的瓶颈不在同一个地方：文本卡带宽，生图卡显存峰值。</li><li><strong>显存表是「能放下」的粗算。</strong> 每档都要再加 2–4 GB 框架开销，并按目标上下文加 KV；表里没有一档能靠「刚好等于」跑起来。</li><li><strong>量化表问的是「省下来的值不值」。</strong> 体积减半往往只换来通用任务的无感，代价集中在中文、代码与长链推理上——所以它必须按任务验，不能按排行榜验。</li><li><strong>硬件表只看两个数：容量和带宽。</strong> 容量决定装得下什么，带宽决定每秒吐几个字；两个都不占优的路线（桌面级统一内存）只适合「装得下、不着急」的场景。</li><li><strong>排查表是现象索引。</strong> 七种症状覆盖了绝大多数失败，先对号入座再改参数，比逐个试快。</li></ul></div><div class="intro-extra"><h3>本地跑起来的五步</h3><ol><li><strong>算预算。</strong> 权重大小约等于「参数量 × 位宽 ÷ 8」：7B 的 INT4 约 4 GB，70B 的 INT4 约 40 GB；再加 2–4 GB 框架开销与 KV Cache，才是真实占用。</li><li><strong>定档位。</strong> 照显存表倒推：显存留两成余量能装哪一档，就选哪一档量化，不要先挑模型再想办法塞。</li><li><strong>装引擎。</strong> 文本先上 Ollama 试通，要调参换 llama.cpp；要多并发上 vLLM；生图生视频上 ComfyUI。国产卡先确认引擎支持的那套量化格式。</li><li><strong>拿匹配的权重。</strong> GGUF、AWQ、GPTQ、MLX 四种格式互不通用，下错格式的报错通常是 <code>unknown model architecture</code>——不是模型坏了。</li><li><strong>验收。</strong> 先测长上下文、中文、代码三类真实材料，再看速度。判定标准在《本地跑的验收清单》里。</li></ol></div><div class="intro-extra"><h3>速度怎么估</h3><p>decode 阶段每生成一个 token，都要把参与计算的那部分权重从显存完整读一遍，所以单用户单请求的速度上限就是一道除法：</p>
+    <div class="intro-extra"><h3>六张表怎么读</h3><ul><li><strong>引擎表按上手成本排。</strong> 不是性能榜：排第一的不比第十三强，只是从零到跑出第一个 token 更快。同一台机器装两套是常态——一套跑文本（llama.cpp / Ollama），一套跑图（ComfyUI），因为两者的瓶颈不在同一个地方：文本卡带宽，生图卡显存峰值。</li><li><strong>显存表是「能放下」的粗算。</strong> 每档都要再加 2–4 GB 框架开销，并按目标上下文加 KV；表里没有一档能靠「刚好等于」跑起来。</li><li><strong>量化表问的是「省下来的值不值」。</strong> 体积减半往往只换来通用任务的无感，代价集中在中文、代码与长链推理上——所以它必须按任务验，不能按排行榜验。</li><li><strong>硬件表只看两个数：容量和带宽。</strong> 容量决定装得下什么，带宽决定每秒吐几个字；两个都不占优的路线（桌面级统一内存）只适合「装得下、不着急」的场景。</li><li><strong>排查表是现象索引。</strong> 七种症状覆盖了绝大多数失败，先对号入座再改参数，比逐个试快。</li><li><strong>实测表是这台机器上跑出来的数。</strong> Apple M4 / 16 GB，四档上下文，每档先卸载重装再灌到六成。常驻与预填是稳定读数，解码那一列波动大只当量级看。它验证了上面那条公式：每 token 32 KiB，32K 上下文 1.07 GB——<strong>和权重同一个量级，所以不能只算权重</strong>。</li></ul></div><div class="intro-extra"><h3>本地跑起来的五步</h3><ol><li><strong>算预算。</strong> 权重大小约等于「参数量 × 位宽 ÷ 8」：7B 的 INT4 约 4 GB，70B 的 INT4 约 40 GB；再加 2–4 GB 框架开销与 KV Cache，才是真实占用。</li><li><strong>定档位。</strong> 照显存表倒推：显存留两成余量能装哪一档，就选哪一档量化，不要先挑模型再想办法塞。</li><li><strong>装引擎。</strong> 文本先上 Ollama 试通，要调参换 llama.cpp；要多并发上 vLLM；生图生视频上 ComfyUI。国产卡先确认引擎支持的那套量化格式。</li><li><strong>拿匹配的权重。</strong> GGUF、AWQ、GPTQ、MLX 四种格式互不通用，下错格式的报错通常是 <code>unknown model architecture</code>——不是模型坏了。</li><li><strong>验收。</strong> 先测长上下文、中文、代码三类真实材料，再看速度。判定标准在《本地跑的验收清单》里。</li></ol></div><div class="intro-extra"><h3>速度怎么估</h3><p>decode 阶段每生成一个 token，都要把参与计算的那部分权重从显存完整读一遍，所以单用户单请求的速度上限就是一道除法：</p>
 <pre><code>每秒 token 上限 ≈ 内存带宽 ÷ 每 token 读取的字节数</code></pre>
 <p>按这个算：70B 的 INT4 约 40 GB，放在 273 GB/s 的统一内存上，上限约 6.8 token/s；同一份权重放到 1.8 TB/s 的独显上，上限约 45 token/s。实际还要再打七到八折（KV 读写、调度、采样开销），所以「能不能接受」应该在买机器之前就算出来。</p>
-<p>预填充（处理 prompt）阶段是算力瓶颈而不是带宽瓶颈，这条除法不适用——长文档一次灌进去很慢，慢的是这一段。</p></div><div class="intro-extra"><h3>已知的取舍</h3><ul><li><strong>不给本地 LLM 的实测 tok/s。</strong> 本机是统一内存机器，只跑过生图与少量文本试验，没有可复现的文本基准；编一个数比不写更糟。上面给的是带宽推导的算术上限，标明是算的、不是测的。</li><li><strong>价格只作参考。</strong> 2026 年 DRAM 缺货把整机价格整体推高：DGX Spark 官方提价 18%，RTX PRO 6000 从约 8,565 美元涨到 1.2 万以上。同一条配置隔月报价不同，价格表半年就废。</li><li><strong>国产加速卡的本地部署未展开。</strong> CANN、MLU、MAC A 三套软件栈各有各的量化格式与算子限制，没有实测就不写步骤；引擎表里只标「支持哪类卡」。</li><li><strong>本机实践只有生图一条线。</strong> 7 套管线、142 行台账、128 份边车都在实例 01；文本侧只记了「能跑、慢」，没有可比数字。</li></ul></div>
+<p>预填充（处理 prompt）阶段是算力瓶颈而不是带宽瓶颈，这条除法不适用——长文档一次灌进去很慢，慢的是这一段。</p></div><div class="intro-extra"><h3>已知的取舍</h3><ul><li><strong>实测只有一台机器、一个模型家族。</strong> Apple M4 / 16 GB 统一内存 + ollama 0.40.16，qwen3.5 的 4B 与 9B。独显机器上 <code>size_vram</code> 与 RSS 不是一回事，绝对值不能搬过去；跨家族的 KV 大小按公式重算即可。解码速度受后台负载影响，只给区间不给结论。<strong>没测</strong>的还有三项：KV 量化（q8/q4）对检索精度的损失、多请求并发下的缓存增长、空载机器上的干净 decode 曲线。</li><li><strong>价格只作参考。</strong> 2026 年 DRAM 缺货把整机价格整体推高：DGX Spark 官方提价 18%，RTX PRO 6000 从约 8,565 美元涨到 1.2 万以上。同一条配置隔月报价不同，价格表半年就废。</li><li><strong>国产加速卡的本地部署未展开。</strong> CANN、MLU、MAC A 三套软件栈各有各的量化格式与算子限制，没有实测就不写步骤；引擎表里只标「支持哪类卡」。</li><li><strong>本机实践只有生图一条线。</strong> 7 套管线、142 行台账、128 份边车都在实例 01；文本侧只记了「能跑、慢」，没有可比数字。</li></ul></div>
   </section>
   <section class="blk" id="board-1">
     <div class="blk-head">
@@ -306,10 +307,30 @@
   <section class="blk" id="board-3">
     <div class="blk-head">
       <span class="blk-num">02.3</span>
+      <h2>实测：上下文拉到 32K，机器付了什么</h2>
+      <span class="blk-note is-long">这台机器（Apple M4 / 16 GB 统一内存）上跑出来的数，不是估算。每档都先卸载再按 <code>num_ctx</code> 重装，然后灌到六成上下文再测——<strong>常驻</strong>是 llama-server 进程的 RSS（含 mmap 的权重页），<strong>ollama 记账</strong>是 <code>/api/ps</code> 报的 size，两者差在计算图与对齐。解码那一列波动大（后台有别的负载），只当量级看；<strong>预填</strong>与<strong>常驻</strong>是稳定的。</span>
+    </div>
+    <div class="tbl-scroll">
+      <table class="itbl">
+        <thead><tr><th class="itbl-n">模型</th><th class="itbl-n">上下文</th><th>实灌 token</th><th class="itbl-o">常驻（RSS）</th><th>ollama 记账</th><th>预填</th><th>解码</th><th class="itbl-f">备注</th></tr></thead>
+        <tbody>
+<tr><td class="itbl-n">qwen3.5-4B · Q4_K_M</td><td class="itbl-n">4K</td><td class="">2 607</td><td class="itbl-o">3.52 GB</td><td class="">3.10 GB</td><td class="">195 tok/s</td><td class="">12.0 tok/s</td><td class="itbl-f">先卸载再装，四档同协议</td></tr>
+<tr><td class="itbl-n">qwen3.5-4B · Q4_K_M</td><td class="itbl-n">8K</td><td class="">5 177</td><td class="itbl-o">3.61 GB</td><td class="">3.26 GB</td><td class="">208 tok/s</td><td class="">10.9 tok/s</td><td class="itbl-f">KV 增量 86 MB ≈ 32 KiB/token</td></tr>
+<tr><td class="itbl-n">qwen3.5-4B · Q4_K_M</td><td class="itbl-n">16K</td><td class="">10 382</td><td class="itbl-o">3.76 GB</td><td class="">3.46 GB</td><td class="">205 tok/s</td><td class="">22.4 tok/s</td><td class="itbl-f">预填没有随长度变慢</td></tr>
+<tr><td class="itbl-n">qwen3.5-4B · Q4_K_M</td><td class="itbl-n">32K</td><td class="">20 733</td><td class="itbl-o">4.10 GB</td><td class="">3.75 GB</td><td class="">188 tok/s</td><td class="">14.5 tok/s</td><td class="itbl-f">KV 累计 574 MB，与公式 32 KiB/token 对得上</td></tr>
+<tr><td class="itbl-n">qwen3.5-9B · Q4_K_M</td><td class="itbl-n">8K</td><td class="">5 177</td><td class="itbl-o">6.25 GB</td><td class="">5.63 GB</td><td class="">135 tok/s</td><td class="">9.5 tok/s</td><td class="itbl-f">KV 与 4B 一样，权重多 3 GB；本档触发 2.2 GB 换页，速度只作量级参考</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="itbl-foot">四档 4B 的 KV 增量摊下来是 <strong>32 KiB/token</strong>，与从 GGUF 头算出的公式一致（8 层全注意力 × 4 个 KV 头 × 512 维 × 2 字节）。9B 那一档 KV 完全相同——<strong>KV 由架构形状决定，跟参数量无关</strong>；它变慢变卡是权重多占了 3 GB。复现命令：<code>python3 tools/bench_kv.py --models qwen3.5:4b-q4_K_M --ctxs 4096 8192 16384 32768</code>。</p>
+  </section>
+  <section class="blk" id="board-4">
+    <div class="blk-head">
+      <span class="blk-num">02.4</span>
       <h2>量化档位：省下的是什么</h2>
       <span class="blk-note is-long">每一档都是「体积 ÷ 质量」的交换。自动指标掉得少不代表能用——中文、代码、长链推理要单独验，别只看排行榜。</span>
     </div>
-    <div class="board is-two is-static" data-board="b3">
+    <div class="board is-two is-static" data-board="b4">
       <article class="bd-card" data-k="FP16 / BF16" data-region="" data-base="">
         <span class="bd-rank">1</span>
         <div class="bd-main">
@@ -363,13 +384,13 @@
     
     
   </section>
-  <section class="blk" id="board-4">
+  <section class="blk" id="board-5">
     <div class="blk-head">
-      <span class="blk-num">02.4</span>
+      <span class="blk-num">02.5</span>
       <h2>硬件落点：容量 × 带宽</h2>
       <span class="blk-note is-long">能装多少看容量，跑多快看带宽——两个数都不够时，先换路线再换模型。价格只作量级参考，2026 年 DRAM 缺货，同配置隔月报价就不同。</span>
     </div>
-    <div class="board is-two is-static" data-board="b4">
+    <div class="board is-two is-static" data-board="b5">
       <article class="bd-card" data-k="统一内存 · Apple M 系列" data-region="国外" data-base="">
         <span class="bd-rank">1</span>
         <div class="bd-main">
@@ -431,13 +452,13 @@
     
     
   </section>
-  <section class="blk" id="board-5">
+  <section class="blk" id="board-6">
     <div class="blk-head">
-      <span class="blk-num">02.5</span>
+      <span class="blk-num">02.6</span>
       <h2>跑不起来时先查这七条</h2>
       <span class="blk-note">本地部署的失败几乎都能归到七种现象里。按「现象 → 根因 → 处理」对号入座，比逐个参数试快得多。</span>
     </div>
-    <div class="board is-two is-static" data-board="b5">
+    <div class="board is-two is-static" data-board="b6">
       <article class="bd-card" data-k="加载成功，生成到一半崩" data-region="" data-base="">
         <span class="bd-rank">1</span>
         <div class="bd-main">
@@ -503,14 +524,20 @@
     <div class="blk-head">
       <span class="blk-num">03</span>
       <h2>报告</h2>
-      <span class="blk-note">共 5 篇 · 点开是独立页</span>
+      <span class="blk-note">共 6 篇 · 点开是独立页</span>
     </div>
     <div class="rpt-card">
       <div class="rpt-bar">
-        <button class="rpt-chip on" data-tag="" data-en="All <i>5</i>">全部 <i>5</i></button><button class="rpt-chip" data-tag="部署">部署 <i>2</i></button><button class="rpt-chip" data-tag="量化">量化 <i>2</i></button><button class="rpt-chip" data-tag="验收">验收 <i>2</i></button>
+        <button class="rpt-chip on" data-tag="" data-en="All <i>6</i>">全部 <i>6</i></button><button class="rpt-chip" data-tag="实测">实测 <i>2</i></button><button class="rpt-chip" data-tag="部署">部署 <i>2</i></button><button class="rpt-chip" data-tag="量化">量化 <i>2</i></button><button class="rpt-chip" data-tag="验收">验收 <i>2</i></button>
         <span class="rpt-hint" hidden></span>
       </div>
       <div class="rpt-grid">
+        <a class="rpt-item" data-tags="KV缓存,上下文,实测" href="local/06-%E6%98%BE%E5%AD%98%E4%B9%8B%E5%A4%96-KV%20%E7%BC%93%E5%AD%98%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E6%88%90%E6%9C%AC.html">
+        <span class="rpt-top"><time>2026-11-30</time><span class="rpt-go">→</span></span>
+        <h3>显存之外：KV 缓存与上下文成本</h3>
+        <p>上下文不是开关，是按 token 计费的显存支出。从 GGUF 头算出 qwen3.5 每 token 32 KiB，再在本机实测四档上下文验证这条公式——顺带纠正一个反直觉的事实：KV 由架构形状决定，跟参数量没关系，4B 和 9B 一样大。</p>
+        <span class="rpt-tags"><span class="rpt-tag">KV缓存</span><span class="rpt-tag">上下文</span><span class="rpt-tag">实测</span></span>
+      </a>
         <a class="rpt-item" data-tags="量化,精度,验收" href="local/03-%E9%87%8F%E5%8C%96%E5%88%B0%E5%BA%95%E6%8D%9F%E5%A4%B1%E4%BA%86%E4%BB%80%E4%B9%88.html">
         <span class="rpt-top"><time>2026-11-27</time><span class="rpt-go">→</span></span>
         <h3>量化到底损失了什么</h3>

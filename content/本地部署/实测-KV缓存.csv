@@ -1,0 +1,6 @@
+﻿模型,上下文,实灌 token,常驻（RSS）,ollama 记账,预填,解码,备注
+qwen3.5-4B · Q4_K_M,4K,2 607,3.52 GB,3.10 GB,195 tok/s,12.0 tok/s,先卸载再装，四档同协议
+qwen3.5-4B · Q4_K_M,8K,5 177,3.61 GB,3.26 GB,208 tok/s,10.9 tok/s,KV 增量 86 MB ≈ 32 KiB/token
+qwen3.5-4B · Q4_K_M,16K,10 382,3.76 GB,3.46 GB,205 tok/s,22.4 tok/s,预填没有随长度变慢
+qwen3.5-4B · Q4_K_M,32K,20 733,4.10 GB,3.75 GB,188 tok/s,14.5 tok/s,KV 累计 574 MB，与公式 32 KiB/token 对得上
+qwen3.5-9B · Q4_K_M,8K,5 177,6.25 GB,5.63 GB,135 tok/s,9.5 tok/s,KV 与 4B 一样，权重多 3 GB；本档触发 2.2 GB 换页，速度只作量级参考

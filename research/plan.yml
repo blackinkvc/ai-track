@@ -8,12 +8,6 @@
   ask: 把「每百万 token 多少钱」拆成算力、能耗、折旧三层，给出可复算的口径，而不是比一张报价单。
   eta: 2026-12
 
-- title: 显存之外：KV Cache 与上下文成本
-  channel: local
-  phase: next
-  ask: 上下文从 8K 拉到 128K，显存与速度各付多少；什么规模该用检索分块代替硬拉上下文。
-  eta: 2026-12
-
 - title: 国产卡能不能跑：三套软件栈的算子覆盖
   channel: hardware
   phase: queued
