@@ -71,10 +71,10 @@
       <a class="dl-btn" href="../llmcost.moshanplug" download id="dlPlug">
         <b>装进墨山中台</b><span>插件包 · 拖进去就装</span>
       </a>
-      <a class="dl-btn is-ghost" id="dlMain" href="https://github.com/blackinkvc/pocket-llmcost/releases/latest" rel="noopener">
+      <a class="dl-btn is-ghost" id="dlMain" href="https://github.com/blackinkvc/ai-track/releases/latest" rel="noopener">
         <b>独立可执行包</b><span id="dlMainHint">自动识别系统…</span>
       </a>
-      <a class="dl-btn is-ghost" href="https://github.com/blackinkvc/pocket-llmcost" rel="noopener">源码仓库</a>
+      <a class="dl-btn is-ghost" href="https://github.com/blackinkvc/ai-track" rel="noopener">源码仓库</a>
     </div>
     <p class="dl-note">插件包不需要签名、不会被系统拦；独立可执行包没买证书，首次打开会被拦一下，见下方「装完打不开」。</p>
   </section>
@@ -88,7 +88,7 @@
         <li><b>拖进去</b> —— 把 <code>llmcost.moshanplug</code> 拖到中台窗口<b>任意位置</b>，松手就装。</li>
         <li><b>选文件 / 选文件夹</b> —— 中台右下角「插件」→ 装插件 → 选文件；手上有源码目录就点「选文件夹」，认得出 <code>plugin.json</code> 就行。</li>
         <li><b>让它自己下</b> —— 同一处粘上网址点「去下载」：<br>
-          <code>https://blackinkvc.github.io/pocket-llmcost/llmcost.moshanplug</code></li>
+          <code>https://blackinkvc.github.io/ai-track/llmcost.moshanplug</code></li>
       </ol>
       <p>装到 <code>_插件/llmcost/</code>，登记在 <code>_工作台/plugins.json</code>；数据仍然在你自己的
         <code>13-算价</code> 目录里，升级不会动它。</p>
@@ -190,7 +190,7 @@
   var ua = navigator.userAgent, plat = navigator.platform || '';
   var mac = /Mac/.test(plat) || /Mac OS X/.test(ua);
   var win = /Win/.test(plat) || /Windows/.test(ua);
-  var base = 'https://github.com/blackinkvc/pocket-llmcost/releases/latest/download/';
+  var base = 'https://github.com/blackinkvc/ai-track/releases/latest/download/';
   var a = document.getElementById('dlMain');
   var hintEl = document.getElementById('dlMainHint');
 
@@ -236,7 +236,7 @@
     dateEl.textContent = '尚未发布';
     shaEl.textContent = '—';
     hintEl.textContent = '尚未发布，先看源码';
-    a.href = 'https://github.com/blackinkvc/pocket-llmcost';
+    a.href = 'https://github.com/blackinkvc/ai-track';
     a.classList.add('is-pending');
   }
 
@@ -251,7 +251,7 @@
     .then(function(r){ if (!r.ok) throw new Error('none'); return r.json(); })
     .then(function(d){ showRelease(d.tag, d.published_at, d.sha256); })
     .catch(function(){
-      return fetch('https://api.github.com/repos/blackinkvc/pocket-llmcost/releases/latest', {cache:'no-store'})
+      return fetch('https://api.github.com/repos/blackinkvc/ai-track/releases/latest', {cache:'no-store'})
         .then(function(r){ if (!r.ok) throw new Error('none'); return r.json(); })
         .then(function(rel){
           showRelease(rel.tag_name, (rel.published_at || '').slice(0, 10), '');

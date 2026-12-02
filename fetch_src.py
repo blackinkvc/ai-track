@@ -29,13 +29,13 @@ import time
 import urllib.error
 import urllib.request
 
-DEFAULT_REPO = "https://github.com/blackinkvc/pocket-llmcost"
+DEFAULT_REPO = "https://github.com/blackinkvc/ai-track"
 REV_FILE = ".llmcost-rev"
 
 
 def _open(url: str, timeout: int = 60, token: str = ""):
     """先按环境里的代理走，失败再直连 —— 两种都可能失败，但通常有一个能过。"""
-    headers = {"User-Agent": "pocket-llmcost/fetch_src", "Accept": "*/*"}
+    headers = {"User-Agent": "ai-track/fetch_src", "Accept": "*/*"}
     if token:
         headers["Authorization"] = "token " + token
     last = None

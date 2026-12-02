@@ -1,9 +1,9 @@
 # AI.TRACK · 监控台 + Token 价格追踪
 
-> **在线站点**：<https://blackinkvc.github.io/pocket-llmcost/>
-> **实例 01 · 生图实验**：<https://blackinkvc.github.io/pocket-llmcost/lab/>
-> **Token 价格追踪**：<https://blackinkvc.github.io/pocket-llmcost/llmcost/>
-> **小工具下载**：<https://blackinkvc.github.io/pocket-llmcost/llmcost/download.html>
+> **在线站点**：<https://blackinkvc.github.io/ai-track/>
+> **实例 01 · 生图实验**：<https://blackinkvc.github.io/ai-track/lab/>
+> **Token 价格追踪**：<https://blackinkvc.github.io/ai-track/llmcost/>
+> **小工具下载**：<https://blackinkvc.github.io/ai-track/llmcost/download.html>
 
 一个仓库装两样东西：**一套只读的静态台账站**（GitHub Pages 直接发），
 **一个能算账的本地小应用**（Python 标准库，免安装依赖）。
@@ -125,7 +125,7 @@ content/基模/
 
 ### 下可执行包（不用装 Python）
 
-到 [Releases](https://github.com/blackinkvc/pocket-llmcost/releases/latest) 拿对应平台的包：
+到 [Releases](https://github.com/blackinkvc/ai-track/releases/latest) 拿对应平台的包：
 
 | 平台 | 文件 |
 | --- | --- |
@@ -142,8 +142,8 @@ Windows 弹 SmartScreen 选「更多信息 → 仍要运行」。
 ### 源码 + 口袋中台插件
 
 ```bash
-git clone https://github.com/blackinkvc/pocket-llmcost.git
-cd pocket-llmcost
+git clone https://github.com/blackinkvc/ai-track.git
+cd ai-track
 ./install.sh
 ```
 

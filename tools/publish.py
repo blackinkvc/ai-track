@@ -48,7 +48,7 @@ def remote_parts():
         if slug.count("/") == 1:
             owner, repo = slug.split("/")
             return owner, repo
-    return "blackinkvc", "pocket-llmcost"
+    return "blackinkvc", "ai-track"
 
 
 def guard_remote_ahead(head, dry, force):

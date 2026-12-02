@@ -20,11 +20,11 @@
     "python": ">=3.9",
     "third_party": []
   },
-  "repo": "blackinkvc/pocket-llmcost",
+  "repo": "blackinkvc/ai-track",
   "update": {
-    "repo": "blackinkvc/pocket-llmcost",
-    "manifest": "https://blackinkvc.github.io/pocket-llmcost/plugin.json",
-    "pack": "https://blackinkvc.github.io/pocket-llmcost/llmcost.moshanplug"
+    "repo": "blackinkvc/ai-track",
+    "manifest": "https://blackinkvc.github.io/ai-track/plugin.json",
+    "pack": "https://blackinkvc.github.io/ai-track/llmcost.moshanplug"
   },
-  "home": "https://blackinkvc.github.io/pocket-llmcost/llmcost/download.html"
+  "home": "https://blackinkvc.github.io/ai-track/llmcost/download.html"
 }
