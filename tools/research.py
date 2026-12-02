@@ -59,7 +59,7 @@ CHANNEL_LABEL = {c: label for _, c, _, label in SECTIONS}
 CHANNEL_PAGE = {c: page for _, c, page, _ in SECTIONS}
 CHANNEL_LABEL[""] = ""
 
-OWNER_REPO = os.environ.get("GH_SLUG") or "blackinkvc/pocket-llmcost"
+OWNER_REPO = os.environ.get("GH_SLUG") or "blackinkvc/ai-track"
 GH_BASE = "https://github.com/" + OWNER_REPO
 
 NAV = [

@@ -164,9 +164,9 @@ for f in glob.glob('$ASSET.zip'):
             ## 价格追踪看板 ${{ github.ref_name }}
 
             这是**站内的一件小工具**，不是整个网站的本地版。网站（行业研究九板块、实例）就是网页，
-            不需要下载：<https://blackinkvc.github.io/pocket-llmcost/>
+            不需要下载：<https://blackinkvc.github.io/ai-track/>
 
-            下载与说明页：<https://blackinkvc.github.io/pocket-llmcost/llmcost/download.html>
+            下载与说明页：<https://blackinkvc.github.io/ai-track/llmcost/download.html>
 
             | 平台 | 文件 |
             | --- | --- |
